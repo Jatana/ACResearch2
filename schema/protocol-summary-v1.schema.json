@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://researcheros.local/schema/protocol-summary-v1.schema.json",
+  "title": "Protocol v1 run summary",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["N", "passed", "failures"],
+  "properties": {
+    "N": {"const": 12},
+    "passed": {"type": "integer", "minimum": 0, "maximum": 12},
+    "failures": {
+      "type": "array",
+      "maxItems": 12,
+      "items": {"$ref": "#/$defs/failure"}
+    }
+  },
+  "$defs": {
+    "failure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["case", "check", "expected", "actual", "message"],
+      "properties": {
+        "case": {"type": "string", "minLength": 1},
+        "check": {"type": "string", "minLength": 1},
+        "expected": {},
+        "actual": {},
+        "message": {"type": "string", "minLength": 1}
+      }
+    }
+  }
+}

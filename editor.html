@@ -464,6 +464,7 @@ rowInfo   =[],                                    // NEW expose per-row meta
 pxPerTickGlobal=1;                                // NEW for click handling
 
 let barShifted = [];               // false = untouched, true = user-moved
+let loadedSnapshot = null;         // exact JSON-v1 document loaded from disk
 
 const SCALE = 2;          // 1 = original, 1.5 = 150 %, 2 = double …
 
@@ -559,6 +560,7 @@ let fileName = 'unknown';
 
 /* helper: refresh controls, ensure arrays exist */
 const hydrate = snap => {
+    loadedSnapshot = JSON.parse(JSON.stringify(snap));
     ppq         = snap.ppq         ?? ppq;
     notes       = snap.notes       ?? [];
     barOffsets  = snap.barOffsets  ?? [];
@@ -566,7 +568,7 @@ const hydrate = snap => {
     barShifted  = snap.barShifted  ?? [];
     breaks      = snap.breaks      ?? [0];
 
-    tonic  = snap.tonic ?? undefined;
+    tonic  = snap.tonic ?? bestKey(notes.map(n => n.p));
 
     maxTick = notes.reduce((m,n)=>Math.max(m, n.start + n.dur), 0);
 
@@ -583,9 +585,36 @@ const hydrate = snap => {
     draw();
 };
 
+/* Build a snapshot without inventing optional editor fields.  A JSON-v1
+   document must survive load/save byte-for-value at the data-model level;
+   interactive editor state is written only when it existed in the input. */
+function buildSnapshot(){
+  if(loadedSnapshot){
+    const snapshot = JSON.parse(JSON.stringify(loadedSnapshot));
+    snapshot.ppq = ppq;
+    snapshot.notes = notes;
+    snapshot.barsTicks = barsTicks;
+    if(Object.prototype.hasOwnProperty.call(loadedSnapshot, 'tonic')) snapshot.tonic = tonic;
+    if(Object.prototype.hasOwnProperty.call(loadedSnapshot, 'zoom')) snapshot.zoom = zoomSel.value;
+    if(Object.prototype.hasOwnProperty.call(loadedSnapshot, 'barOffsets')) snapshot.barOffsets = barOffsets;
+    if(Object.prototype.hasOwnProperty.call(loadedSnapshot, 'breaks')) snapshot.breaks = breaks;
+    if(Object.prototype.hasOwnProperty.call(loadedSnapshot, 'barShifted')) snapshot.barShifted = barShifted;
+    return snapshot;
+  }
+  return {
+    ppq,
+    tonic,
+    zoom: zoomSel.value,
+    notes,
+    barOffsets,
+    barsTicks,
+    breaks,
+    barShifted,
+  };
+}
+
 /* ─── MIDI load ───────────────────────────────────────────────────── */
 fileInp.addEventListener('change', async e=>{
-  bootAudio();
   const file = e.target.files[0];
   if(!file) return;
 
@@ -604,6 +633,7 @@ fileInp.addEventListener('change', async e=>{
       r.readAsText(file);
 
   } else { /* assume MIDI ------------------------------------------ */
+      bootAudio();
       const r = new FileReader();
       r.onload = ev => parseMidi(new Uint8Array(ev.target.result));
       r.readAsArrayBuffer(file);
@@ -711,16 +741,7 @@ function ensurePdfName(name) {
 }
 
 document.getElementById('saveBtn').addEventListener('click',()=>{
-  const snapshot = {
-      ppq,
-      tonic : tonic,
-      zoom    : zoomSel.value,        // ← NEW
-      notes,
-      barOffsets,
-      barsTicks,
-      breaks
-   };
-   snapshot.barShifted = barShifted;
+  const snapshot = buildSnapshot();
   //  console.log('hello');
    const blob = new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'});
    const url  = URL.createObjectURL(blob);
@@ -732,6 +753,7 @@ document.getElementById('saveBtn').addEventListener('click',()=>{
 
 function parseMidi(buf, track_id){
   const m=MidiParser.parse(buf);
+  loadedSnapshot = null;
   ppq=m.timeDivision||480;
   notes=[]; maxTick=0; barOffsets=[]; breaks=[0];
   let add_notes = (track) => {
@@ -833,10 +855,12 @@ function draw(){
   const defaultCount = Math.floor(maxTick / ticksPerBar) + 1;
 
   /* 2. grow barsTicks only if the slot doesn’t exist                   */
-  for (let i = 0; i < defaultCount; i++) {
-    if (barsTicks[i] === undefined) {
-      barsTicks[i] = i * ticksPerBar;
-      barShifted[i] = false;
+  if(!loadedSnapshot){
+    for (let i = 0; i < defaultCount; i++) {
+      if (barsTicks[i] === undefined) {
+        barsTicks[i] = i * ticksPerBar;
+        barShifted[i] = false;
+      }
     }
   }
 
@@ -1399,15 +1423,7 @@ async function exportLily(){
   }
   generationInProgress = true;
   showHint("Generating pdf...");
-  const snapshot = {
-      ppq,
-      tonic : tonic,
-      zoom    : zoomSel.value,        // ← NEW
-      notes,
-      barOffsets,
-      barsTicks,
-      breaks
-   };
+  const snapshot = buildSnapshot();
    const formData  = new FormData();
   formData.append(
     "json_file",

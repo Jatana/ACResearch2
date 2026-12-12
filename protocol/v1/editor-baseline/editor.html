@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MIDI Piano-Roll Viewer</title>
+<link rel="preconnect" href="https://fonts.gstatic.com">
+<style>
+  :root { --note-h: 8px; }
+  body  { font-family: "Inter", sans-serif; background:#111; color:#eee; margin:0; padding:1rem; }
+  header { margin-bottom: 1.5rem;}
+
+  #controls label{ margin-right:.8rem; }
+  #rollWrapper{ overflow:visible; border:1px solid #444; background:#000; position:relative; }
+  #roll{ position:relative; margin-bottom: 40px; }
+
+  .note{ position:absolute; border-radius:2px; pointer-events:auto; cursor:pointer; } /* pointer = clickable */
+  .barline{ position:absolute; width:2px; background:#666; cursor:ew-resize; }
+  .barline:hover{ background:#aaa; }
+  .measNum{ position:absolute; font:14px monospace; color:#888; pointer-events:none; }
+  .hline  { position:absolute; left:0; width:100%; height:1px; background:#222; }
+
+  /* degree colours (truncated for brevity) */
+  .noteColor_0_colors{background:#fff!important;}
+  .noteColor_1_colors{background:rgb(130,0,0)!important;}
+  .noteColor_2_colors{background:red!important;}
+  .noteColor_3_colors{background:#007000!important;}
+  .noteColor_4_colors{background:#00fb47!important;}
+  .noteColor_5_colors{background:#9500b3!important;}
+  .noteColor_6_colors{background:#ea7eff!important;}
+  .noteColor_7_colors{background:rgb(120,120,120)!important;}
+  .noteColor_8_colors{background:#00f!important;}
+  .noteColor_9_colors{background:#03b9d5!important;}
+  .noteColor_10_colors{background:#ff7328!important;}
+  .noteColor_11_colors{background:#ff0!important;}
+
+  .noteColor_1_colors::after{content:'';position:absolute;top:50%;left:50%;width:1px;height:1px;background:#fff;border-radius:50%;transform:translate(-50%,-50%);}
+  .noteColor_6_colors::after{content:'';position:absolute;top:50%;left:50%;width:2px;height:2px;background:#000;border-radius:50%;transform:translate(-50%,-50%);}
+
+  .note{
+    transition:filter .15s, box-shadow .15s;   /* smooth in / out */
+    transition:clip-path .15s ease;   /* smooth reshape when toggling hand */
+
+  }
+
+  /* when mouse is over the note-rectangle … */
+  .note:hover{
+    filter:brightness(1.35);                   /* gentle highlight */
+    box-shadow:0 0 0 1px #fff inset;           /* thin white border */
+  }
+
+  .noteColor_0_colors:hover {
+    box-shadow: 0 0 0 1px #03b9d5 inset !important;
+  }
+
+  /* тонкие цветные «рамки», центр пустой */
+  .note.disabled{
+   /* background:transparent!important;      
+    box-shadow:0 0 0 1px currentColor inset; 
+    pointer-events:auto;            */     
+    opacity:.3 !important;                              /* можно чуть притушить */
+  }
+
+  
+  /* ---------- left-hand  : little ▼ on the bottom ------------------------ */
+  .note.byLeft::after{
+    content:'';
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-3px;                      /* sits just below the border */
+    width:0; height:0;
+    border-left :5px solid transparent;
+    border-right:5px solid transparent;
+    border-top  :5px solid currentColor;   /* inherits block colour */
+  }
+
+  /* ---------- right-hand : little ▲ on the top --------------------------- */
+  .note.byRight::before{
+    content:'';
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    top:-3px;                         /* sits just above the border */
+    width:0; height:0;
+    border-left :5px solid transparent;
+    border-right:5px solid transparent;
+    border-bottom:5px solid currentColor;
+  }
+
+
+
+ .breakArrow{
+    position:absolute;
+    width:14px; height:14px;
+    background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path fill='%23fff' d='M438.6 278.6c6 6 6 15.8 0 21.8l-128 128c-15 15-41-4.5-30-22.6L350.1 304H16c-8.8 0-16-7.2-16-16v-64c0-8.8 7.2-16 16-16h334.1L280.6 106.2c-11-18.1 15-37.6 30-22.6l128 128z'/></svg>") center/contain no-repeat;
+    /* display:none; */
+    opacity: 0;
+    transition: opacity .25s ease;
+    cursor:pointer;
+  }
+
+  /* immovable row-end bar */
+.breakLine{
+  position:absolute;
+  width:2px;
+  background:#888;
+}
+
+/* left-facing arrow for removing a break */
+.breakArrowLeft{
+  position:absolute;
+  width:14px; height:14px;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 448 512'><path fill='%23fff' d='M9.4 233.4c-6 6-6 15.8 0 21.8l128 128c15 15 41-4.5 30-22.6L97.9 304H432c8.8 0 16-7.2 16-16v-64c0-8.8-7.2-16-16-16H97.9l69.4-69.4c11-18.1-15-37.6-30-22.6l-128 128z'/></svg>") center/contain no-repeat;
+    opacity:0;
+    transition:opacity .2s ease;
+    pointer-events:none;      /* ignore until visible */
+    cursor:pointer;
+  }
+  #saveBtn{ padding:.3em .8em; font:inherit; cursor:pointer; }
+
+  #exportSelect{ padding:.3em .8em; font:inherit; cursor:pointer; }
+
+  #playBar{
+    position:absolute;
+    top:0;
+    width:2px;
+    background:#ff7;
+    pointer-events:none;
+    opacity:.8;
+  }
+
+  .note{ transition:opacity .15s; }              /* smooth fade */
+  .note.playing{ opacity:1 !important;     box-shadow:0 0 0 1px #fff inset;           /* thin white border */ }         /* full brightness while played */
+  .noteColor_0_colors.playing {opacity: 1 !important;     box-shadow: 0 0 0 1px #03b9d5 inset !important; }
+
+#palette{
+  display:grid;
+  grid-template-columns: repeat(7, 40px); /* 7 white keys */
+  grid-auto-rows:90px;
+  gap:2px;
+  padding-left:2px;                       /* left margin like picture */
+}
+
+.key{
+  width:40px; height:90px; border-radius:4px 4px 0 0; cursor:pointer;
+  transition:filter .15s; display:flex; align-items:flex-end;
+}
+.key.upper{ height:60px; margin-bottom:30px; } /* black row = shorter & raised */
+
+.key:hover{ filter:brightness(1.25); }
+.key.white{ background:#fff !important; }
+
+/* add to your <style> block */
+.playToggle{
+  width:30px;            /* fixed box */
+  height:34px;
+  padding:0;
+  font-size:22px;        /* whatever size you like */
+  line-height:30px;      /* vertically centres the glyph */
+  text-align:center;     /* horizontal centring */
+  cursor:pointer;
+}
+
+/* put near your .measNum rule */
+.measNum .tonality{
+  color:#fff;            /* “more white” */
+  font-weight:600;
+}
+
+/* existing bar style — add smooth brightness transition */
+.barline{
+  transition:filter .1s linear;
+}
+
+.barline.hover{                   /* slightly lighter, not yellow */
+  filter:brightness(2);
+}
+
+/* dashed “dynamic” bars */
+.barline.dynamic {
+  background:transparent;
+  border-left:2px dashed #666;
+}
+
+/* ghost: short yellow fragment, fades in/out */
+.ghostMarker{
+  position:absolute;
+  width:2px;                      /* a hair wider so it’s visible */
+  background:#aaa;
+  opacity:0;                      /* start hidden */
+  transition:opacity .2s linear;
+  pointer-events:none;
+  z-index:50000;
+}
+
+#paletteWrapper {
+  position: relative;
+  top: 15px;
+  padding:0;
+  z-index:100000;
+  display:inline-block;
+  margin-right:1rem;
+}
+
+/* dark rounded background, centred, hidden by default */
+#paletteFloat{
+  position:fixed;
+  top:6px;
+  left:55%;
+  transform:translateX(60px);          /* “slightly right” */
+  padding:6px 10px;
+  background:#111;
+  border:1px solid #444;
+  border-radius:6px;
+  box-shadow:0 2px 6px rgba(0,0,0,.4);
+  opacity:0;                           /* fade-start */
+  pointer-events:none;                 /* ignore mouse */
+  transition:opacity .25s ease;
+  z-index:100000;
+}
+#paletteFloat.visible{ opacity:1; }    /* fade-in class */
+
+#paletteFloat #paletteWrapper {
+  left: 10px;
+  top: 0px;
+}
+
+.note.byLeft.hide-hand::after,
+.note.byRight.hide-hand::before {
+  display: none;
+}
+
+
+</style>
+</head>
+<body>
+<header>
+  <div id="controls">
+    <label>Load MIDI / JSON
+      <input type="file" id="midiFile" accept=".mid,.midi,.json">
+    </label>
+    <label><button id="saveBtn">Save</button></label>
+    <div id="paletteWrapper">
+      <div id="palette" style="position:relative;width:84px;height:39px;"></div>
+    </div>
+    <div id="paletteFloat"></div>
+    <label>Zoom <input type="range" id="zoom" min=".5" max="4" step=".1" value="1"></label>
+    <button id="playBtn" class="playToggle">▶</button>
+    <label>
+      <input type="checkbox" id="hideDisabled"> Hide disabled notes
+      <input type="checkbox" id="hideHands"> Hide hand markings
+    </label>
+    <!-- ① ‒ add (or replace) inside <div id="controls"> -->
+    <label><button id="exportSelect" style="margin-right:.8rem;">Sheet music</button></label>
+    <!-- <select id="exportSelect" style="margin-right:.8rem;">
+      <option selected disabled>Export…</option>
+      <option value="midi">MIDI</option>
+      <option value="ly">Sheet music</option>
+    </select> -->
+
+    <span style="margin-left:auto;font-size:12px;align-items:center;gap:4px">
+      inspired&nbsp;by
+      <a href="https://rawl.rocks" target="_blank" style="color:#8cf;text-decoration:none;font-weight:600;">
+        rawl.rocks
+      </a>
+      <img src="https://raw.githubusercontent.com/vpavlenko/rawl/master/public/icon-16x16.png"
+          alt="rawl logo" style="height:18px">
+    </span>
+  </div>
+</header>
+
+<div id="rollWrapper"><div id="playBar"></div><div id="roll"></div></div>
+
+<div id="noteHint"
+     style="position:fixed; top:6px; right:10px;
+            background:#222; color:#eee;
+            padding:6px 12px;                /* bigger padding */
+            font:22px/1 sans-serif;          /* bigger text */
+            border-radius:4px;
+            opacity:0;                       /* start invisible */
+            transition:opacity 0.7s ease;    /* smooth fade */
+            pointer-events:none;             /* ignore clicks */
+            z-index:100000;">
+  Press&nbsp;<b>T</b>&nbsp;or&nbsp;<b>Backspace</b>&nbsp;to&nbsp;disable/enable the note
+</div>
+
+<div id="playHint"
+     style="position:absolute; padding:4px 8px; border-radius:4px;
+            background:#222; color:#eee; font:12px/1 sans-serif;
+            white-space:nowrap; opacity:0; transition:opacity .2s;
+            pointer-events:none; z-index:10000;">
+  Press&nbsp;<b>Space</b>&nbsp;to&nbsp;play
+</div>
+
+<script src="https://colxi.info/midi-parser-js/src/main.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tone@14.8.39/build/Tone.js"></script>
+<!-- <script src="https://cdn.jsdelivr.net/npm/jsmidgen@1.5.4/dist/jsmidgen.min.js"></script> -->
+<script>
+/* tonal.js  –  circle-of-fifths, best key & modulation finder  */
+
+//////////////////////////////////////////////////////////////////////////////
+// 1. Build name tables for sharp / flat circles
+//////////////////////////////////////////////////////////////////////////////
+
+function buildCircle(names, seq) {
+  // names = ["C","F","B", …]  (12 items)
+  // seq   = [0,5,10,3,8,1,6,11,4,9,2,7]
+  const tbl = new Map();
+  seq.forEach((pc, idx) => tbl.set(pc, { name: names[idx], acc: idx }));
+  return tbl;
+}
+
+/* ------------ sharp side (unchanged) -------------- */
+const SHARP_SEQ = [0,7,2,9,4,11,6,1,8,3,10,5];
+const MAJ_SHARP = buildCircle(
+        ['C','G','D','A','E','H','Fis','Cis','Gis','Dis','Ais','Eis'],
+        SHARP_SEQ);
+const MIN_SHARP = buildCircle(
+        ['a','e','h','fis','cis','gis','dis','ais','eis','his','fisis','cisis'],
+        SHARP_SEQ);
+
+/* ------------ flat side (NEW sequence) ------------ */
+const FLAT_SEQ  = [0,5,10,3,8,1,6,11,4,9,2,7];
+const MAJ_FLAT  = buildCircle(
+        ['C','F','B','Es','As','Des','Ges','Ces','Fes','Bes','Eses','Ases'],
+        FLAT_SEQ);
+const MIN_FLAT  = buildCircle(
+        ['a','d','g','c','f','b','es','as','des','ges','ces','fes'],
+        FLAT_SEQ);
+
+const KEYS = [];   // [{mode:'M', pc, name, acc}, …]
+for (let pc = 0; pc < 12; pc++) {
+  KEYS.push({ mode:'M', pc, ...MAJ_SHARP.get(pc) });
+  KEYS.push({ mode:'m', pc: (pc + 9) % 12, ...MIN_SHARP.get(pc) });
+  KEYS.push({ mode:'M', pc, ...MAJ_FLAT .get(pc) });
+  KEYS.push({ mode:'m', pc: (pc + 9) % 12, ...MIN_FLAT .get(pc) });
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// 2. Loss vs. Key
+//////////////////////////////////////////////////////////////////////////////
+
+const MAJ_DEG = new Set([0,2,4,5,7,9,11]);
+const MIN_DEG = new Set([0,2,3,5,7,8,10]);
+
+/* pitch-class weights that separate parallel major / minor          *
+ * – In a MAJOR test:  4, 9, 11 get only half weight                *
+ * – In a MINOR test:  3, 8, 10 get only half weight                */
+//                      0   1   2   3   4   5   6   7   8   9  10  11
+const WEIGHT_MAJOR = [.15, .5, .3, .4, .2, .2, .5, .3, .4, .2, .4, .2];   // pc 0-11
+const WEIGHT_MINOR = [.15, .5, .3, .2, .4, .2, .5, .3, .2, .4, .2, .4];
+
+/* ------------  replacement for the old loss() ------------------- */
+function loss(pitches, key) {
+  const tonic  = key.pc;
+  const allow  = key.mode === 'M' ? MAJ_DEG : MIN_DEG;
+  const weight = key.mode === 'M' ? WEIGHT_MAJOR : WEIGHT_MINOR;
+
+  let miss = 0;
+  for (const p of pitches) {
+    const pc = (p - tonic + 120) % 12;
+    miss += weight[pc];
+    // if (!allow.has(pc)) miss += weight[pc];
+  }
+  return miss;
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// 3. Best key for whole piece
+//////////////////////////////////////////////////////////////////////////////
+
+function bestKey(pitches, pc) {
+  return KEYS.reduce((best, k) => {
+    if (pc && k.pc != pc) return best;
+    const l = loss(pitches, k);
+    if (!best || l < best.loss || (l === best.loss && k.acc < best.acc))
+      return { ...k, loss: l };
+    return best;
+  }, null);
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// 4. DP segmentation (modulations)
+//////////////////////////////////////////////////////////////////////////////
+
+function segmentKeys(measures, changePenalty = 5) {
+  const N = measures.length,
+        M = KEYS.length,
+        INF = 1e9;
+
+  // pre-compute local losses
+  const L = measures.map(bar => KEYS.map(k => loss(bar, k)));
+
+  const dp  = Array.from({length:N}, () => Array(M).fill(INF));
+  const prv = Array.from({length:N}, () => Array(M).fill(-1));
+
+  dp[0] = L[0].slice();                // first bar cost = local loss only
+
+  for (let i = 1; i < N; i++) {
+    for (let k = 0; k < M; k++) {
+      let best = INF, bestJ = -1;
+      for (let j = 0; j < M; j++) {
+        const c = dp[i-1][j] + (j === k ? 0 : changePenalty);
+        if (c < best) { best = c; bestJ = j; }
+      }
+      dp[i][k]  = best + L[i][k];
+      prv[i][k] = bestJ;
+    }
+  }
+
+  // back-track
+  let idx = dp[N-1].indexOf(Math.min(...dp[N-1]));
+  const keysPerBar = Array(N);
+  for (let i = N-1; i >= 0; i--) {
+    keysPerBar[i] = KEYS[idx].name;
+    idx = prv[i][idx];
+  }
+  return keysPerBar;  // ["C-Dur","C-Dur","G-Dur","e-moll",…]
+}
+
+//////////////////////////////////////////////////////////////////////////////
+// 5. Example CLI ------------------------------------------------------------
+//////////////////////////////////////////////////////////////////////////////
+// // node tonal.js snapshot.json
+// if (typeof module !== 'undefined' && require.main === module) {
+//   const fs   = require('fs');
+//   const path = process.argv[2];
+//   if (!path) { console.error('usage: node tonal.js snapshot.json'); process.exit(1); }
+//   const snap = JSON.parse(fs.readFileSync(path,'utf8'));
+
+//   // pitches per bar from barsTicks
+//   const bars = snap.barsTicks;
+//   const perBar = Array.from({length:bars.length-1}, () => []);
+//   for (const n of snap.notes) {
+//     for (let i=0;i<bars.length-1;i++){
+//       if (n.start >= bars[i] && n.start < bars[i+1]) { perBar[i].push(n.p); break; }
+//     }
+//   }
+
+//   console.log('Best overall key:', bestKey(snap.notes.map(n=>n.p)));
+//   console.log('Per bar:', segmentKeys(perBar, 4).join(' | '));
+// }
+
+</script>
+<script>
+  /* ─── basic setup ─────────────────────────────────────────────────── */
+  // const keySel=document.getElementById('keyRoot');
+  // "C C♯/D♭ D D♯/E♭ E F F♯/G♭ G G♯/A♭ A A♯/B♭ B"
+//  .split(' ').forEach((n,i)=>keySel.insertAdjacentHTML('beforeend',`<option value="${i}">${n}</option>`));
+// keySel.value=3;
+
+const modeSel=document.getElementById('mode');
+const zoomSel=document.getElementById('zoom');
+const fileInp=document.getElementById('midiFile');
+const roll   =document.getElementById('roll');
+let hoveredNote = null;             // NEW – current note under the mouse
+let hoveredBar  = null;          // NEW
+
+/* state */
+let notes=[], ppq=480, maxTick=0;
+let barOffsets=[], breaks=[0];
+let barsTicks=[],                                     // NEW keep absolute tick of each bar
+rowInfo   =[],                                    // NEW expose per-row meta
+pxPerTickGlobal=1;                                // NEW for click handling
+
+let barShifted = [];               // false = untouched, true = user-moved
+
+const SCALE = 2;          // 1 = original, 1.5 = 150 %, 2 = double …
+
+let tonic = bestKey([], 0);          // 0 = C, 1 = C#, … 11 = B
+/* pitch-class to grid column and row (0 = top row) */
+/* ─── build 12 coloured keys exactly like the picture ── */
+const paletteDiv = document.getElementById('palette');
+
+const keyDivs  = [];
+const keyPos   = [         // left & top for each pc 0‥11
+  {l:0 ,t:15},{l:6 ,t:0 },{l:12,t:15},{l:18,t:0 },{l:24,t:15},
+  {l:36,t:15},{l:42,t:0 },{l:48,t:15},{l:54,t:0 },{l:60,t:15},
+  {l:66,t:0 },{l:72,t:15}
+];
+for(let pc=0; pc<12; pc++){
+  const k=document.createElement('div');
+  k.dataset.pc = pc;
+  k.style.cssText = `
+      position:absolute; left:${keyPos[pc].l * SCALE}px; top:${keyPos[pc].t * SCALE}px;
+      width:${10 * SCALE}px; height:${24 * SCALE}px; border-radius:${3 * SCALE}px; cursor:pointer;
+      ${keyPos[pc].t===0?'z-index:2;':''}`;
+  k.classList.add('key', `noteColor_${pc}_colors`);
+  paletteDiv.appendChild(k);
+  keyDivs.push(k);
+}
+paletteDiv.style.width = (84 * SCALE) + 'px';
+paletteDiv.style.height = (39 * SCALE) + 'px';
+
+/* click → set tonic, recolour palette and roll */
+keyDivs.forEach(k=>{
+  k.addEventListener('click', ()=>{
+     tonic = bestKey(notes.map(n => n.p), parseInt(k.dataset.pc, 10));   // your global tonic
+     repaintPalette();
+     draw();                                // redraw blocks
+  });
+});
+
+// function repaintPalette(){
+//   keyDivs.forEach(k=>{
+//      k.className = 'key';                   // clear old colour
+//      const relPC = (parseInt(k.dataset.pc)-tonic.pc+12)%12;
+//      k.classList.add(`noteColor_${relPC}_colors`);
+//   });
+// }
+
+
+function rel(pc){          // pc = absolute 0-11
+  return (pc - tonic.pc + 12) % 12;
+}
+
+const header       = document.querySelector('header');
+const paletteReal  = document.getElementById('paletteWrapper');
+const paletteFloat = document.getElementById('paletteFloat');
+
+/* clone the DOM of the real palette (incl. colours & listeners) */
+paletteFloat.appendChild(paletteReal.cloneNode(true));
+
+
+function repaintPalette(){
+  keyDivs.forEach(k=>{
+     // strip previous colour class
+     let id = parseInt(k.dataset.pc, 10);
+     let keyFloat = paletteFloat.childNodes[0].childNodes[1].childNodes[id];
+     k.classList.forEach(c=>{
+        if(c.startsWith('noteColor_')) k.classList.remove(c);
+     });
+     keyFloat.classList.forEach(c => {
+        if(c.startsWith('noteColor_')) keyFloat.classList.remove(c);
+     });
+
+     const relative = rel(parseInt(k.dataset.pc,10));
+     k.classList.add('key', `noteColor_${relative}_colors`);
+     keyFloat.classList.add('key', `noteColor_${relative}_colors`);
+  });
+}
+
+repaintPalette();   // initial paint
+
+/* track header visibility */
+function handleScroll(){
+  const headerBottom = header.getBoundingClientRect().bottom;
+  if (headerBottom <= 0){
+    paletteFloat.classList.add('visible');    // fade in
+  } else {
+    paletteFloat.classList.remove('visible'); // fade out
+  }
+}
+window.addEventListener('scroll', handleScroll);
+handleScroll();                // run once at load
+
+
+let fileName = 'unknown';
+
+/* helper: refresh controls, ensure arrays exist */
+const hydrate = snap => {
+    ppq         = snap.ppq         ?? ppq;
+    notes       = snap.notes       ?? [];
+    barOffsets  = snap.barOffsets  ?? [];
+    barsTicks   = snap.barsTicks   ?? [];
+    barShifted  = snap.barShifted  ?? [];
+    breaks      = snap.breaks      ?? [0];
+
+    tonic  = snap.tonic ?? undefined;
+
+    maxTick = notes.reduce((m,n)=>Math.max(m, n.start + n.dur), 0);
+
+    /* arrays must be numeric copies */
+    notes.forEach(n=>{ if(n.enabled===undefined) n.enabled=true; });
+    barOffsets  = barOffsets.map(Number);
+    barsTicks   = barsTicks .map(Number);
+    barShifted  = barShifted.map(Boolean);
+    breaks      = Array.from(new Set(breaks.map(Number))).sort((a,b)=>a-b);
+    if (snap.zoom !== undefined) {
+    zoomSel.value = snap.zoom;
+    }
+    repaintPalette();
+    draw();
+};
+
+/* ─── MIDI load ───────────────────────────────────────────────────── */
+fileInp.addEventListener('change', async e=>{
+  bootAudio();
+  const file = e.target.files[0];
+  if(!file) return;
+
+  fileName = file.name;
+  if (file.name.toLowerCase().endsWith('.json')) {
+      /* --- load snapshot JSON ------------------------------------ */
+      const r = new FileReader();
+      r.onload = ev => {
+        try {
+          const snap = JSON.parse(ev.target.result);
+          hydrate(snap);
+        } catch(err){
+          alert('Invalid JSON snapshot');
+        }
+      };
+      r.readAsText(file);
+
+  } else { /* assume MIDI ------------------------------------------ */
+      const r = new FileReader();
+      r.onload = ev => parseMidi(new Uint8Array(ev.target.result));
+      r.readAsArrayBuffer(file);
+  }
+});
+
+const BASE_URL = 'https://s3.regru.cloud/audio2midi/';
+
+async function fetchAndLoad(name, track_id){
+  const url = BASE_URL + name;
+  const ext = name.toLowerCase().split('.').pop();
+
+  try{
+      if(ext === 'json'){
+        // console.log('fuck');
+        const snap = await fetch(url).then(r=>r.json());
+        // console.log('hello', snap);
+        try {
+          // console.log(ev);
+          // const snap = JSON.parse(ev.target.result);
+          hydrate(snap);
+        } catch(err){
+          alert('Invalid JSON snapshot');
+        }
+      }else if(ext === 'mid' || ext === 'midi'){
+          const bytes = new Uint8Array(await fetch(url).then(r=>r.arrayBuffer()));
+          parseMidi(bytes, track_id);            // your existing MIDI parser
+          // buildTimeline();
+      }else{
+          console.warn('Unknown extension in file param:', name);
+      }
+  }catch(e){
+      console.error('File download failed:', e);
+  }
+}
+
+document.addEventListener('keydown', e=>{
+  if (e.repeat) return;
+  if((e.key === 'Backspace' || e.code === 'KeyT') && hoveredNote && !e.repeat){
+     // remove the hovered note from the notes array
+     console.log('remove');
+     hoveredNote.enabled = !hoveredNote.enabled;
+     hoveredNote.dom.classList.toggle('disabled', !hoveredNote.enabled);
+     e.preventDefault();
+     return;
+  }
+  /* === INSERT bar left of hovered note ===================================*/
+  if(e.code === 'KeyI' && hoveredNote){
+    const tick = hoveredNote.start;
+    if(!barsTicks.includes(tick)){                   // avoid duplicates
+          console.log('ADDING', tick);
+          // insert & keep arrays aligned
+          barsTicks.push(tick);
+          barOffsets.push(0);
+          barShifted.push(true);
+          // sort everything by tick
+          const zipped = barsTicks.map((t,i)=>({t,o:barOffsets[i],s:barShifted[i]}))
+                                  .sort((a,b)=>a.t-b.t);
+          barsTicks   = zipped.map(z=>z.t);
+          barOffsets  = zipped.map(z=>z.o);
+          barShifted  = zipped.map(z=>z.s);
+          autoflowBars();
+          draw();
+      }
+      e.preventDefault();
+      return;
+  }
+  /* === DELETE hovered bar ===============================================*/
+  if(e.code === 'KeyD' && hoveredBar){
+      const idx = parseInt(hoveredBar.dataset.index,10);
+      // never delete bar 0 (start)
+      if(idx>0 && idx < barsTicks.length){
+          barsTicks.splice(idx,1);
+          barOffsets.splice(idx,1);
+          barShifted.splice(idx,1);
+          autoflowBars();
+          draw();
+      }
+      e.preventDefault();
+      return;
+  }
+  if(hoveredNote && (e.code === 'KeyL' || e.code === 'KeyR')){
+      const want = e.code === 'KeyL' ? 'L' : 'R';
+      hoveredNote.hand = (hoveredNote.hand === want) ? null : want;   // toggle
+
+      hoveredNote.dom.classList.toggle('byLeft' , hoveredNote.hand==='L');
+      hoveredNote.dom.classList.toggle('byRight', hoveredNote.hand==='R');
+      e.preventDefault();
+      return;
+  }
+});
+
+function ensureJsonName(name) {
+  if (name.toLowerCase().endsWith(".json")) return name;
+
+  const dot = name.lastIndexOf(".");
+  return (dot === -1 ? name : name.slice(0, dot)) + ".json";
+}
+
+function ensurePdfName(name) {
+  if (name.toLowerCase().endsWith(".pdf")) return name;
+
+  const dot = name.lastIndexOf(".");
+  return (dot === -1 ? name : name.slice(0, dot)) + ".pdf";
+}
+
+document.getElementById('saveBtn').addEventListener('click',()=>{
+  const snapshot = {
+      ppq,
+      tonic : tonic,
+      zoom    : zoomSel.value,        // ← NEW
+      notes,
+      barOffsets,
+      barsTicks,
+      breaks
+   };
+   snapshot.barShifted = barShifted;
+  //  console.log('hello');
+   const blob = new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'});
+   const url  = URL.createObjectURL(blob);
+   const a    = document.createElement('a');
+   a.href=url; a.download=ensureJsonName(fileName);
+   a.click();
+   URL.revokeObjectURL(url);
+});
+
+function parseMidi(buf, track_id){
+  const m=MidiParser.parse(buf);
+  ppq=m.timeDivision||480;
+  notes=[]; maxTick=0; barOffsets=[]; breaks=[0];
+  let add_notes = (track) => {
+    const stack={}; let t=0;
+    track.event.forEach(ev=>{
+      t+=ev.deltaTime;
+      if(ev.type===9 && ev.data[1]>0){
+        stack[`${ev.channel}_${ev.data[0]}`]={t,vel:ev.data[1],p:ev.data[0]};
+      }else if(ev.type === 8 || (ev.type===9 && ev.data[1]===0)){
+        const k=`${ev.channel}_${ev.data[0]}`, s=stack[k];
+        if(s){ notes.push({p:s.p,start:s.t,dur:t-s.t,vel:s.vel,enabled:true,hand:null}); delete stack[k]; }
+      }
+      maxTick=Math.max(maxTick,t);
+    });
+  };
+  if (!track_id) {
+    let track = m.track[0];
+    for (let i = 0; i < m.track.length; i++) {
+      if (m.track[i].event.length > track.event.length) {
+        track = m.track[i];
+      }
+    }
+    add_notes(track);
+  } else if (track_id == "all") {
+    // track = [];
+    for (let i = 2; i < m.track.length; i++) {
+      console.log(i);
+      add_notes(m.track[i]);
+      // track = track.concat(m.track[i]);
+    }
+    // track = track.sort();
+  } else {
+    add_notes(m.track[parseInt(track_id)]);
+  }
+
+  tonic = bestKey(notes.map(n => n.p));   // your global tonic
+  repaintPalette();
+  draw();
+}
+
+/* redraw */
+[zoomSel].forEach(el=>el.addEventListener('input',draw));
+
+let selBarArrow = undefined;
+
+function draw(){
+  if(!notes.length) return;
+  clearHover();
+  console.log(barShifted);
+  roll.innerHTML='';
+
+  /* geometry */
+  const noteH      = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--note-h'));
+  const pitchScale = 0.5;
+  const rowGap     = 40;
+  const pxPerQuarter=60;
+  const pxPerTick  =(zoomSel.value*pxPerQuarter)/ppq;
+  const EDGE_EPS = 10;        // ticks: how close to the break counts as “next row”
+  pxPerTickGlobal  = pxPerTick;                      // NEW store
+
+  /* build row meta (min/max pitches) */
+  rowInfo=[]; let topCursor=0;
+  breaks.sort((a,b)=>a-b);
+  for(let r=0;r<breaks.length;r++){
+    const start = breaks[r];
+    const end   = (r+1<breaks.length?breaks[r+1]:maxTick);
+    const rowNotes=notes.filter(n=>n.start + EDGE_EPS>=start&&n.start + EDGE_EPS<end);
+    let minP=rowNotes.length?Math.min(...rowNotes.map(n=>n.p)) - 3:60;
+    let maxP=rowNotes.length?Math.max(...rowNotes.map(n=>n.p)) + 3:62;
+    if ((maxP - minP) % 2 != 0) {
+      maxP++;
+    }
+    const core=(maxP-minP+1)*noteH*pitchScale;
+    rowInfo.push({top:topCursor,min:minP,max:maxP,core,startTick:start});
+    topCursor+=core+rowGap;
+  }
+  roll.style.height=(topCursor-rowGap)+'px';
+
+  /* width */
+  let maxW=0;
+  rowInfo.forEach((row,i)=>{
+    const rowEnd=(i+1<breaks.length?breaks[i+1]:maxTick);
+    maxW=Math.max(maxW,(rowEnd-row.startTick)*pxPerTick);
+  });
+  roll.style.width=Math.max(1200,maxW+50)+'px';
+
+  /* horizontal grid */
+  rowInfo.forEach(row=>{
+    for(let p=row.max;p>=row.min;p -= 2){
+      const y=row.top+(row.max-p)*noteH*pitchScale;
+      const h=document.createElement('div');
+      h.className='hline'; h.style.top=y+'px';
+      roll.appendChild(h);
+    }
+  });
+
+  /* bar-lines & numbers */
+  const ticksPerBar=ppq*4;
+  const defaultCount = Math.floor(maxTick / ticksPerBar) + 1;
+
+  /* 2. grow barsTicks only if the slot doesn’t exist                   */
+  for (let i = 0; i < defaultCount; i++) {
+    if (barsTicks[i] === undefined) {
+      barsTicks[i] = i * ticksPerBar;
+      barShifted[i] = false;
+    }
+  }
+
+  /* 3. now render using the authoritative barsTicks[] array            */
+  barsTicks.forEach((barTick, idx) => {
+    if (barTick > maxTick) return;                 // bar beyond music → skip
+
+    /* which row? */
+    let r = 0;
+    while (r + 1 < breaks.length && barTick >= breaks[r + 1]) r++;
+    const row   = rowInfo[r];
+
+    const defX  = (barTick - row.startTick) * pxPerTick; // “un-offset” pos
+    const offPx = barOffsets[idx] || 0;                  // stored pixel offset
+    const x     = defX;// + offPx;
+
+    const bl    = document.createElement('div');
+    bl.className      = 'barline';
+    bl.style.left     = x + 'px';
+    bl.style.top      = row.top + 'px';
+    bl.style.height   = row.core + 'px';
+    bl.dataset.index  = idx;
+    bl.dataset.tick   = barTick;
+
+    if (!barShifted[idx]) bl.classList.add('dynamic');   // NEW
+
+
+    /* ---- BREAK-ARROW ------------------------------------ */
+    const arr = document.createElement('div');
+    arr.className = 'breakArrow';
+    arr.style.left = (x) + 'px';                       // a few px right of bar
+    arr.style.top  = (row.top + row.core + 6) + 'px';      // BELOW the note band
+    arr.dataset.tick = barTick;                            // remember bar’s tick
+    roll.appendChild(arr);
+
+    /* show / hide on hover */
+    const show = el => { el.style.opacity = 1; el.style.pointerEvents = 'auto'; };
+    const hide = el => { el.style.opacity = 0; el.style.pointerEvents = 'none'; };
+
+    /* bar-hover keeps arrow visible */
+    bl.addEventListener('mouseenter',()=> {
+      hoveredBar = bl;
+      showHint('Press <b>D</b> to delete this bar');
+      show(arr);
+      if (selBarArrow && selBarArrow != arr) hide(selBarArrow);
+      selBarArrow = arr;
+    });
+    bl.addEventListener('mouseleave',()=> {
+      hoveredBar = null;
+      hideHint();
+      // setTimeout(() => hide(arr), 2000)
+    });
+
+    /* hovering the arrow itself also keeps it alive */
+    // arr.addEventListener('mouseenter',()=> { show(arr); });
+    // arr.addEventListener('mouseleave',()=> setTimeout(() => hide(arr), 2000));
+
+    /* click = break before this bar */
+    arr.addEventListener('click',e=>{
+      const tick = parseInt(e.currentTarget.dataset.tick,10);
+      addBreak(tick-1);
+    });
+
+
+    makeDraggable(bl, defX);
+    // bl.ondblclick     = () => addBreak(barTick);
+    roll.appendChild(bl);
+
+    {                                         // measure numbers
+      const nm = document.createElement('div');
+      nm.className  = 'measNum';
+      if (idx === 0) {                           // first visible measure
+        nm.innerHTML =
+          '<span style="color:#aaa">1</span> ' +   // slightly dimmer “1”
+          '<span class="tonality">' + tonic.name + '</span>';       // bright tonality label
+      } else {
+          nm.textContent = idx + 1;                 // normal numbering
+      }
+      nm.style.left  = (x - 2) + 'px';
+      nm.style.top   = (row.top - 16) + 'px';
+      bl._num = nm;
+      roll.appendChild(nm);
+    }
+  
+  });
+
+  /* notes */
+  // const tonic=parseInt(keySel.value);
+  notes.forEach(n=>{
+    let r=0;while(r+1<breaks.length&&n.start>=breaks[r+1] - EDGE_EPS)r++;
+    const row=rowInfo[r];
+    const left=(n.start-row.startTick)*pxPerTick;
+    const top =row.top+(row.max-n.p)*noteH*pitchScale;
+
+    const d=document.createElement('div');
+    d.className='note';
+    d.style.left=left+'px';
+    d.style.top =top +'px';
+    d.style.width=(n.dur*pxPerTick)+'px';
+    d.style.height=(noteH-1)+'px';
+    d.style.opacity=0.4+(n.vel/120);
+    d.classList.add(`noteColor_${(n.p - tonic.pc + 120) % 12}_colors`);
+
+    //d.classList.add(`noteColor_${(n.p-tonic+120)%12}_colors`);
+
+    /* NEW: attach meta + handlers */
+    d.dataset.tick = n.start;
+    d.addEventListener('click', onNoteClick);
+    d.addEventListener('dblclick', onNoteDbl);
+    d.addEventListener('mouseenter', ()=> {
+      hoveredNote = n;
+      showHint('Press <b>T</b> or <b>Backspace</b> to disable/enable<br><br>' +
+            'Press <b>I</b> to insert new bar<br><br>'
+          + 'Press <b>R</b> or <b>L</b> to specify hand');
+
+      let idx=0, min=1e9;
+      barsTicks.forEach((t,i)=>{
+        const dist=Math.abs(n.start - t);
+        if(dist<min){min=dist; idx=i;}
+      });
+      const barDiv = document.querySelector(`.barline[data-index="${idx}"]`);
+
+      /* x-pos where the bar will be relocated */
+      let r=0; while(r+1<breaks.length && n.start>=breaks[r+1]) r++;
+      const row=rowInfo[r];
+      const newX = (n.start - row.startTick) * pxPerTickGlobal;
+      const noteY = parseFloat(d.style.top) + (noteH/2);   // mid-height of note
+      showHover(barDiv, newX, noteY);                      // pass Y
+    });   // n is the note object
+    d.addEventListener('mouseleave', ()=> {
+      hoveredNote = null;
+      hideHint();
+      clearHover();
+    });
+
+    n.enabled = (n.enabled !== false);        // из JSON – по умолчанию true
+    n.dom = d;
+    if(!n.enabled) d.classList.add('disabled');
+    if (n.hand === 'L')  d.classList.add('byLeft');
+    if (n.hand === 'R')  d.classList.add('byRight');
+    if (hideHands) d.classList.add('hide-hand');
+    if (n.enabled || !hideDisabled) {
+      roll.appendChild(d);
+    }
+  });
+
+  /* ─── fixed row-end (break) lines ───────────────────────────── */
+  breaks.slice(1).forEach((tick,i)=>{            // skip first (0)
+    const prevRow = i;                           // row that ENDS here
+    const row     = rowInfo[prevRow];
+    const x       = (tick - row.startTick) * pxPerTickGlobal;
+    const top     = row.top;
+    
+    /* vertical grey delimiter */
+    const dl      = document.createElement('div');
+    dl.className  = 'breakLine';
+    dl.style.left = x + 'px';
+    dl.style.top  = top + 'px';
+    dl.style.height = row.core + 'px';
+    roll.appendChild(dl);
+
+    /* left arrow just below the row */
+    const arrL = document.createElement('div');
+    arrL.className = 'breakArrowLeft';
+    arrL.style.left = (x - 6) + 'px';                 // a bit to the LEFT
+    arrL.style.top  = (top + row.core + 6) + 'px';     // below note band
+    arrL.dataset.tick = tick;
+    roll.appendChild(arrL);
+
+    /* show / hide smoothly */
+    const show = el => { el.style.opacity = 1; el.style.pointerEvents='auto'; };
+    const hide = el => { el.style.opacity = 0; el.style.pointerEvents='none'; };
+
+    dl.addEventListener('mouseenter', ()=> {
+      show(arrL);
+      if (selBarArrow && selBarArrow != arrL) hide(selBarArrow);
+      selBarArrow = arrL;
+    });
+    // dl.addEventListener('mouseleave', ()=> setTimeout(() => hide(arrL), 2000));
+    // arrL.addEventListener('mouseenter', ()=> show(arrL));
+    // arrL.addEventListener('mouseleave', ()=> setTimeout(() => hide(arrL), 2000));
+
+    /* click arrow = remove break */
+    arrL.addEventListener('click', e=>{
+      const t = parseInt(e.currentTarget.dataset.tick,10);
+      breaks = breaks.filter(b=>b!==t);
+      draw();
+    });
+  });
+  playBar.style.height = roll.scrollHeight + 'px';
+
+}
+
+/* show or hide disabled notes */
+
+const hideChk = document.getElementById('hideDisabled');
+hideChk.checked = false;
+let hideDisabled = false;
+
+hideChk.addEventListener('change', () => {
+  hideDisabled = hideChk.checked;
+  console.log('chnage', hideDisabled);
+  draw();                    // redraw with or without disabled notes
+});
+
+const hideHandsChk = document.getElementById('hideHands');
+hideHandsChk.checked = false;
+let hideHands = false;
+
+hideHandsChk.addEventListener('change', () => {
+  hideHands = hideHandsChk.checked;
+  updateHandMarkings();
+});
+
+function updateHandMarkings() {
+  document.querySelectorAll('.note.byLeft, .note.byRight').forEach(el => {
+    el.classList.toggle('hide-hand', hideHands);
+  });
+}
+
+
+const hintBox = document.getElementById('noteHint');
+
+function showHint(text){
+  hintBox.innerHTML = text;
+  hintBox.style.opacity = 1;          // fades in (CSS transition already set)
+}
+
+function hideHint(){
+  hintBox.style.opacity = 0;          // fades out
+}
+
+/* --------  CLICK / DBL-CLICK handlers  -------- */
+function onNoteClick(e){
+  const noteTick=parseInt(e.currentTarget.dataset.tick);
+  if(!barsTicks.length) return;
+
+  /* find nearest bar index */
+  let bestIdx=0, bestDist=1e9;
+  for (let i = 0; i < barsTicks.length; i++) {
+    let t = barsTicks[i];
+    const d=Math.abs(t-noteTick);
+    if(d<bestDist) { 
+      bestDist=d;bestIdx=i;
+    }
+  }
+
+  /* move that bar to just before the note (−1 tick) */
+  const barBaseTick = barsTicks[bestIdx];
+  const newTick     = noteTick-1;
+  const row = rowInfo.findIndex(r => newTick>=r.startTick && newTick<r.startTick+1e9);
+  const rowStart = rowInfo[row].startTick;
+  const defX     = (barBaseTick-rowStart)*pxPerTickGlobal;
+  barOffsets[bestIdx] = (newTick-rowStart)*pxPerTickGlobal - defX;
+  barsTicks[bestIdx] = newTick;
+  barShifted[bestIdx] = true;
+  autoflowBars();          // <<< re-layout the bars to the right
+  draw();
+}
+
+function onNoteDbl(e){
+  const noteTick=parseInt(e.currentTarget.dataset.tick);
+  addBreak(noteTick-1);      // insert break right before attack
+}
+
+/* --------  bar drag logic (unchanged) -------- */
+let drag=null;
+function makeDraggable(el,defX){
+  el.addEventListener('mousedown',e=>{
+    drag={el,start:e.clientX,base:parseInt(el.style.left,10),def:defX};
+    e.preventDefault();
+  });
+}
+window.addEventListener('mousemove',e=>{
+  if(!drag)return;
+  const newLeft=Math.max(0,drag.base+e.clientX-drag.start);
+  drag.el.style.left=newLeft+'px';
+  if(drag.el._num) drag.el._num.style.left=(newLeft+4)+'px';
+});
+window.addEventListener('mouseup',()=>{
+  if(!drag)return;
+  const idx=parseInt(drag.el.dataset.index,10);
+  barOffsets[idx]=parseInt(drag.el.style.left,10)-drag.def;
+  const tick0 = parseInt(drag.el.dataset.tick, 10);
+  barsTicks[idx] = tick0 + barOffsets[idx] / pxPerTickGlobal;
+  barShifted[idx] = true;             // <<< mark as shifted
+  autoflowBars();          // <<< re-layout the bars to the right
+  drag=null;
+  draw();
+});
+
+/* --------  insert row break -------- */
+function addBreak(tick){
+  console.log('bye');
+  if(tick<=0 || breaks.includes(tick)) return;
+  breaks.push(tick);
+  breaks.sort((a,b)=>a-b);
+  console.log('hello');
+  draw();
+}
+
+/* ------------------------------------------------------------------
+   Re-compute bar positions to the RIGHT of the right-most shifted bar
+-------------------------------------------------------------------*/
+function autoflowBars(){
+  /* 1. find right-most bar flagged shifted */
+  let lastShift = -1;
+  for(let i=barShifted.length-1;i>=0;i--){
+     if(barShifted[i]){ lastShift=i; break; }
+  }
+  if(lastShift === -1) return;                    // nothing shifted yet
+
+  /* 2. gather raw measure lengths to the LEFT of that bar */
+  const lengths=[];
+  for(let i=1;i<=lastShift;i++){
+     lengths.push( barsTicks[i] - barsTicks[i-1] );
+  }
+  if(!lengths.length) return;
+  const median = lengths.sort((a,b)=>a-b)[ Math.floor(lengths.length/2) ];
+
+  /* epsilon window for 'near a note start' */
+  const EPS = Math.round(ppq/48);    // = 1/32-note in ticks
+  console.log(EPS);
+  /* 3. reposition bars on the RIGHT */
+  for(let i=lastShift+1;i<barsTicks.length;i++){
+      const tentative = barsTicks[i - 1] + median;
+
+      /* --- find the single closest note attack -------------------- */
+      let closest = null, bestDiff = Infinity;
+      for (const n of notes) {
+          const d = Math.abs(n.start - tentative);
+          if (d < bestDiff) {
+              bestDiff  = d;
+              closest   = n;
+          }
+      }
+
+      const EPS = Math.round(ppq / 24);   // 1/32-note in ticks
+      const newTick = (closest && bestDiff <= EPS) ? closest.start
+                                                  : tentative;
+
+      barsTicks[i]  = newTick;
+      barOffsets[i]  = 0;            // clear offsets – now auto-placed
+      barShifted[i]  = false;        // mark as untouched
+  }
+}
+
+// GUIDED BAR SHIFT
+
+/* helper refs */
+let hoverBar  = null;          // currently highlighted bar-line
+let ghostLine = null;          // thin marker div
+
+function showHover(barDiv, noteX, noteY){
+  hoverBar = barDiv;
+  barDiv.classList.add('hover');
+
+  ghostLine = document.createElement('div');
+  ghostLine.className = 'ghostMarker';
+  ghostLine.style.left = (noteX - 1) + 'px';  // center under bar
+  ghostLine.style.top  = (noteY - 20) + 'px'; // ±10 px band
+  ghostLine.style.height = '40px';
+  roll.appendChild(ghostLine);
+
+  requestAnimationFrame(()=> { if (ghostLine) { ghostLine.style.opacity = 1; } } ); // fade-in
+}
+
+function clearHover(){
+  if(hoverBar) hoverBar.classList.remove('hover');
+  hoverBar = null;
+  if(ghostLine){
+     ghostLine.style.opacity = 0;             // fade-out
+     setTimeout(()=> ghostLine?.remove(), 200);
+     ghostLine = null;
+  }
+}
+
+/* ─── PLAYBACK with Tone.js ─────────────────────────────────────── */
+let sampler,contextReady=false;
+async function bootAudio(){
+ if(!contextReady){await Tone.start();contextReady=true;}
+ if(!sampler){
+   sampler=new Tone.Sampler({urls:{C4:"C4.mp3",E4:"E4.mp3",G4:"G4.mp3"},release:1,baseUrl:"https://cdn.jsdelivr.net/gh/gleitz/midi-js-soundfonts/FluidR3_GM/acoustic_grand_piano-mp3/"}).toDestination();
+   await sampler.loaded;
+ }
+}
+/******************** PLAYBACK SCHEDULER *********************/
+const tempo=120; // fixed
+const windowSec=1;   // schedule 1 s ahead
+const refresh=500;   // ms refresh
+let playing=false,playTick=0; // tick where play‑head currently is
+let rafId=null, timerId=null;
+function tick2sec(t){return (60/tempo)*(t/ppq);} // conv.
+function scheduleWindow(){
+  const nowSec=Tone.now();
+  const windowStartTick=playTick;
+  const windowEndTick=playTick+Math.round(windowSec*ppq*tempo/60);
+  notes.forEach(n=>{
+     if (!n.enabled) return;
+     if(n.start>=windowStartTick && n.start<windowEndTick){
+        const when= nowSec + tick2sec(n.start-playTick);
+        sampler.triggerAttackRelease(Tone.Frequency(n.p,'midi').toNote(),tick2sec(n.dur),when,n.vel/127);
+        // const when = now + tick2sec(n.start - playTick);    // already in code
+        const durS = tick2sec(n.dur);                       // duration in seconds
+
+        /* brighten at note-on */
+        setTimeout(() => {
+          if(n.dom) n.dom.classList.add('playing');
+        }, 1000 * tick2sec(n.start-playTick));
+
+        /* fade back after the note ends */
+        setTimeout(()=>{
+          if(n.dom) n.dom.classList.remove('playing');
+        }, 1000 * (tick2sec(n.start-playTick) + durS));
+      }
+  });
+}
+function startPlayback(){
+  if(playing) return;
+  playing=true;
+  scheduleWindow();
+  timerId=setInterval(scheduleWindow,refresh);
+  animateBar();
+}
+function stopPlayback(){
+  playing=false;
+  clearInterval(timerId);
+  cancelAnimationFrame(rafId);
+}
+function animateBar(){
+  const startTime=Tone.now();
+  const startTick=playTick;
+  function step(){
+    if(!playing) return;
+    const elapsed=Tone.now()-startTime;
+    playTick=startTick+elapsed*ppq*tempo/60;
+
+    /* ── stop at the end of the composition ──────────────────── */
+    if (playTick >= maxTick) {
+        playTick = maxTick;                // clamp to final tick
+        stopPlayback();                        // pause scheduler + RAF
+        return;                            // exit the animation loop
+    }
+
+    /* ── place the yellow bar in the correct row ───────────────── */
+    let r = 0;
+    while (r + 1 < breaks.length && playTick >= breaks[r + 1]) r++;
+    const row   = rowInfo[r];                 // rowInfo is already built in draw()
+    const xPos  = (playTick - row.startTick) * pxPerTickGlobal;
+
+    playBar.style.height = row.core + 'px';       // ← NEW: bar fits the row height
+    playBar.style.top  = row.top + 'px';      // vertical jump to that row
+    playBar.style.left = xPos   + 'px';       // horizontal position inside row
+    // playBar.style.left=(playTick*pxPerTickGlobal)+'px';
+    rafId=requestAnimationFrame(step);
+  }
+  step();
+}
+/******************** UI HANDLERS ****************************/
+// space toggle
+document.addEventListener('keydown',async e=>{
+ if(e.code==='Space'&&!e.repeat){e.preventDefault();await bootAudio();
+  if (sampler.loaded) {
+    if(playing){stopPlayback();}else{startPlayback();}}
+    updatePlayIcon();
+  }
+});
+
+roll.addEventListener('click', e => {
+  const rect   = roll.getBoundingClientRect();
+  const xPix   = e.clientX - rect.left;     // X inside canvas
+  const yPix   = e.clientY - rect.top;      // Y inside canvas   ← NEW
+
+  /* ── find the row that was clicked ─────────────────────────── */
+  let r = rowInfo.findIndex(row => yPix >= row.top && yPix < row.top + row.core);
+  if (r === -1) r = 0;                      // safety fallback
+
+  const row   = rowInfo[r];
+  const xInRow = xPix;                      // pixels from row’s left edge
+  const tickInRow = xInRow / pxPerTickGlobal;
+
+  /* global play-tick = row start + relative tick */
+  playTick = row.startTick + tickInRow;
+
+  /* position the yellow bar */
+  playBar.style.top    = row.top      + 'px';
+  playBar.style.left   = xInRow       + 'px';
+  playBar.style.height = row.core     + 'px';
+
+  /* if already playing, restart rolling scheduler */
+  if (playing) { stopPlayback(); startPlayback(); }
+});
+
+/* after other DOM refs */
+const playBtn = document.getElementById('playBtn');
+const playHint = document.getElementById('playHint');
+
+/* position and show */
+playBtn.addEventListener('mouseenter', () => {
+  const rect = playBtn.getBoundingClientRect();
+  const headerRect = playBtn.closest('header').getBoundingClientRect();
+  playHint.style.left = (rect.right - headerRect.left + 6) + 'px';
+  playHint.style.top  = (rect.top   - headerRect.top  - 2) + 'px';
+  playHint.style.opacity = 1;
+});
+
+/* hide on leave */
+playBtn.addEventListener('mouseleave', () => {
+  playHint.style.opacity = 0;
+});
+
+/* helper to keep the icon in sync */
+function updatePlayIcon(){
+  playBtn.textContent = playing ? '⏸' : '▶';
+}
+
+/* click handler */
+playBtn.addEventListener('click', async e => {
+  e.preventDefault();
+  await bootAudio();
+  if (sampler.loaded) {
+    console.log('here');
+    if (playing) {
+      stopPlayback();
+    } else {
+      startPlayback();
+    }
+    updatePlayIcon();
+  }
+});
+
+/* ensure icon is right at page load and after Space-bar toggles */
+updatePlayIcon();
+
+/* ② ‒ once, after DOM refs */
+const selExport = document.getElementById('exportSelect');
+
+/* ③ ‒ event handler */
+selExport.addEventListener('click', e=>{
+  exportLily();
+  // switch(e.target.value){
+  //   case 'midi': exportMidi();  break;
+  //   case 'ly'  : exportLily();  break;
+  // }
+  // e.target.selectedIndex = 0;   // reset “Export…” label
+});
+
+/* ④ ‒ existing MIDI exporter (unchanged) */
+function exportMidi(){
+  // creates a new SMF without disabled notes … (your old code)
+}
+
+let generationInProgress = false;
+/* ⑤ ‒ placeholder for sheet-music */
+async function exportLily(){
+  // alert('Sheet-music export not implemented yet.');
+  if (generationInProgress) {
+    console.log('Generation already in progress!');
+    return;
+  }
+  generationInProgress = true;
+  showHint("Generating pdf...");
+  const snapshot = {
+      ppq,
+      tonic : tonic,
+      zoom    : zoomSel.value,        // ← NEW
+      notes,
+      barOffsets,
+      barsTicks,
+      breaks
+   };
+   const formData  = new FormData();
+  formData.append(
+    "json_file",
+    new Blob([JSON.stringify(snapshot)], { type: "application/json" }),
+    "score.json",
+  );
+
+  // 2. POST → /pyapi/render
+  const res  = await fetch("https://audio2midi.ru/pyapi/render", {
+    method: "POST",
+    body:   formData,
+  });
+  generationInProgress = false;
+  if (!res.ok) { hideHint(); throw new Error(await res.text()); }   // show LilyPond log on 500
+
+  // 3. Grab the PDF bytes and show them
+  const blob = await res.blob();                // PDF → blob
+  const url  = URL.createObjectURL(blob);       // temp in-memory URL
+
+  // window.open(url, "_blank");                   // open
+  // const blob = new Blob([JSON.stringify(snapshot,null,2)],{type:'application/json'});
+  //  const url  = URL.createObjectURL(blob);
+  const a    = document.createElement('a');
+  a.href=url; a.download=ensurePdfName(fileName);
+  a.click();
+  URL.revokeObjectURL(url);
+  hideHint();
+}
+
+
+/* auto-load when URL has ?file=… */
+const params = new URLSearchParams(window.location.search);
+const f = params.get('file');
+let track_id = params.get('track_id');
+// if (track_id) track_id = parseInt(track_id);
+if (f) {
+  fileName = f;
+  fetchAndLoad(f, track_id);
+}
+</script>
+</body>
+</html> 

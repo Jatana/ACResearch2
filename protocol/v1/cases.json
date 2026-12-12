@@ -1,0 +1,3944 @@
+{
+  "protocolVersion": "1",
+  "expectedApprovalsPath": "protocol/v1/expected-approvals.json",
+  "cases": [
+    {
+      "id": "meter-44",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/meter-44.mid",
+      "fixtureSha256": "d1bb6f1b9176cb85e256bb986d39a32bbc3a8fb5a106fbf737ef067f5356e038",
+      "expectedPath": "protocol/v1/expected/meter-44.json",
+      "expectedSha256": "49c7eafa5621ed5399e50cecdc2bc3b0dabe4dfc7d5d6e4f3e880809fe9ea758",
+      "midiType": 0,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 0,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 240,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 240,
+          "track": 0,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 360,
+          "track": 0,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 480,
+          "track": 0,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 840,
+          "track": 0,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 960,
+          "track": 0,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 9,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 10,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 1320,
+          "track": 0,
+          "order": 11,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 12,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 13,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 14,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 1800,
+          "track": 0,
+          "order": 15,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 1920,
+          "track": 0,
+          "order": 16,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 17,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 18,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 2280,
+          "track": 0,
+          "order": 19,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 2400,
+          "track": 0,
+          "order": 20,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 21,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 22,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 2760,
+          "track": 0,
+          "order": 23,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 24,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 25,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 26,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 3240,
+          "track": 0,
+          "order": 27,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 3360,
+          "track": 0,
+          "order": 28,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 29,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 30,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 3720,
+          "track": 0,
+          "order": 31,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 3840,
+          "track": 0,
+          "order": 32,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 33,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 34,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 4200,
+          "track": 0,
+          "order": 35,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 36,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 37,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 38,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 4680,
+          "track": 0,
+          "order": 39,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 4800,
+          "track": 0,
+          "order": 40,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 41,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 42,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 5160,
+          "track": 0,
+          "order": 43,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 5280,
+          "track": 0,
+          "order": 44,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 45,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 46,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 5640,
+          "track": 0,
+          "order": 47,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 5760,
+          "track": 0,
+          "order": 48,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 49,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 50,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 6120,
+          "track": 0,
+          "order": 51,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 6240,
+          "track": 0,
+          "order": 52,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 6480,
+          "track": 0,
+          "order": 53,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 6480,
+          "track": 0,
+          "order": 54,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 6600,
+          "track": 0,
+          "order": 55,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 6720,
+          "track": 0,
+          "order": 56,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 6960,
+          "track": 0,
+          "order": 57,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 6960,
+          "track": 0,
+          "order": 58,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 7080,
+          "track": 0,
+          "order": 59,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 7200,
+          "track": 0,
+          "order": 60,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 61,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 62,
+          "type": "note_on",
+          "channel": 0,
+          "note": 67,
+          "velocity": 24
+        },
+        {
+          "tick": 7560,
+          "track": 0,
+          "order": 63,
+          "type": "note_off",
+          "channel": 0,
+          "note": 67,
+          "velocity": 0
+        },
+        {
+          "tick": 7560,
+          "track": 0,
+          "order": 64,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "meter-34",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/meter-34.mid",
+      "fixtureSha256": "4d29ddbd8100c4877c80fc81eb80ebb02b69198f62cc5e3932ae143e7185c5d9",
+      "expectedPath": "protocol/v1/expected/meter-34.json",
+      "expectedSha256": "3af29d82931d456c12692eb50e31bfb976824b6490d5f205b0af367d179cdcb7",
+      "midiType": 1,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 0,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 240,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 480,
+          "track": 0,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 960,
+          "track": 0,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 64
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 1920,
+          "track": 0,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 9,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 2400,
+          "track": 0,
+          "order": 10,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 64
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 11,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 12,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 13,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 3360,
+          "track": 0,
+          "order": 14,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 15,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 3840,
+          "track": 0,
+          "order": 16,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 64
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 17,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 18,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 19,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 4800,
+          "track": 0,
+          "order": 20,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 21,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 5280,
+          "track": 0,
+          "order": 22,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 64
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 23,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 24,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "meter-68",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/meter-68.mid",
+      "fixtureSha256": "0bbfdd930024f59adf84adda41c14bae0739c01611c1cb700db999c8ff84a26d",
+      "expectedPath": "protocol/v1/expected/meter-68.json",
+      "expectedSha256": "f2eacf81dded3731f7bdba84a7ca2a9ecec8fd71766ecc4aab511c2db81afdc0",
+      "midiType": 1,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 0,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 360,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 1080,
+          "track": 0,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 1800,
+          "track": 0,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 2520,
+          "track": 0,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 3240,
+          "track": 0,
+          "order": 9,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 10,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 3960,
+          "track": 0,
+          "order": 11,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 12,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 4680,
+          "track": 0,
+          "order": 13,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 14,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 5400,
+          "track": 0,
+          "order": 15,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 5400,
+          "track": 0,
+          "order": 16,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "leading-rest",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/leading-rest.mid",
+      "fixtureSha256": "69d4ba502e2cc9bb3253d53adcca9e75d933665b858d5fda8dfa4c42e97093e5",
+      "expectedPath": "protocol/v1/expected/leading-rest.json",
+      "expectedSha256": "5fa4854e26b6823992e34f71bfa434572af68b1bab893a5aaa987cd569db9b81",
+      "midiType": 1,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 480,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 960,
+          "track": 0,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 1920,
+          "track": 0,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 2400,
+          "track": 0,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 9,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 10,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 11,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 3360,
+          "track": 0,
+          "order": 12,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 13,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 3840,
+          "track": 0,
+          "order": 14,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 15,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 16,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 17,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 4800,
+          "track": 0,
+          "order": 18,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 19,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 5280,
+          "track": 0,
+          "order": 20,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 21,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 5760,
+          "track": 0,
+          "order": 22,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 23,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 6240,
+          "track": 0,
+          "order": 24,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 6480,
+          "track": 0,
+          "order": 25,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 6720,
+          "track": 0,
+          "order": 26,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 6960,
+          "track": 0,
+          "order": 27,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 7200,
+          "track": 0,
+          "order": 28,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 29,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 30,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "pickup",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/pickup.mid",
+      "fixtureSha256": "23d08a9f34f62cf926e723305b8a2dc064d905ebe7acdf2c063d3bc5585c6581",
+      "expectedPath": "protocol/v1/expected/pickup.json",
+      "expectedSha256": "a7c9d61abc24166aa96477ae780cf7e27add5de6c055a82683ef82a9d8944081",
+      "midiType": 1,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 480,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 960,
+          "track": 0,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 1920,
+          "track": 0,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 2400,
+          "track": 0,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 9,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 10,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 11,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 3360,
+          "track": 0,
+          "order": 12,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 13,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 3840,
+          "track": 0,
+          "order": 14,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 15,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 16,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 17,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 4800,
+          "track": 0,
+          "order": 18,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 19,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 5280,
+          "track": 0,
+          "order": 20,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 21,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 5760,
+          "track": 0,
+          "order": 22,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 23,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 6240,
+          "track": 0,
+          "order": 24,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 6480,
+          "track": 0,
+          "order": 25,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 6720,
+          "track": 0,
+          "order": 26,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 6960,
+          "track": 0,
+          "order": 27,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 7200,
+          "track": 0,
+          "order": 28,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 29,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 7680,
+          "track": 0,
+          "order": 30,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 7920,
+          "track": 0,
+          "order": 31,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 7920,
+          "track": 0,
+          "order": 32,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "shifted-phase",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/shifted-phase.mid",
+      "fixtureSha256": "c72e1ce4c046ea66dfc630ce01e420dbfe4ae05dd483c6f395f2ef755633473f",
+      "expectedPath": "protocol/v1/expected/shifted-phase.json",
+      "expectedSha256": "a4ad868f38f67e8834586bc23ee9e8ed57fad87c1d9b32f75194279cea7578de",
+      "midiType": 1,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 960,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 1920,
+          "track": 0,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 2400,
+          "track": 0,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 9,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 3360,
+          "track": 0,
+          "order": 10,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 11,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 3840,
+          "track": 0,
+          "order": 12,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 13,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 14,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 15,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 4800,
+          "track": 0,
+          "order": 16,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 17,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 5280,
+          "track": 0,
+          "order": 18,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 19,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 5760,
+          "track": 0,
+          "order": 20,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 21,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 6240,
+          "track": 0,
+          "order": 22,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 6480,
+          "track": 0,
+          "order": 23,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 6720,
+          "track": 0,
+          "order": 24,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 6960,
+          "track": 0,
+          "order": 25,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 7200,
+          "track": 0,
+          "order": 26,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 27,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 7680,
+          "track": 0,
+          "order": 28,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 7920,
+          "track": 0,
+          "order": 29,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 8160,
+          "track": 0,
+          "order": 30,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 8400,
+          "track": 0,
+          "order": 31,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 8400,
+          "track": 0,
+          "order": 32,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "conflicting-meta",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/conflicting-meta.mid",
+      "fixtureSha256": "06d962eaeade2ca4e25b5635b88b4393fe03d11f21afb4d38c1cba973f460429",
+      "expectedPath": "protocol/v1/expected/conflicting-meta.json",
+      "expectedSha256": "5db3f4fdc3ac5f3832f4fe68638ed05fec969f0358dfc5b265e9572b5754eade",
+      "midiType": 1,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 0,
+          "track": 0,
+          "order": 0,
+          "type": "time_signature",
+          "numerator": 3,
+          "denominator": 4
+        },
+        {
+          "tick": 0,
+          "track": 0,
+          "order": 1,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 240,
+          "track": 0,
+          "order": 2,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 480,
+          "track": 0,
+          "order": 3,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 4,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 960,
+          "track": 0,
+          "order": 5,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 6,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 7,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 8,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 1920,
+          "track": 0,
+          "order": 9,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 10,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 2400,
+          "track": 0,
+          "order": 11,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 12,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 13,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 14,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 3360,
+          "track": 0,
+          "order": 15,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 16,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 3840,
+          "track": 0,
+          "order": 17,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 18,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 19,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 20,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 4800,
+          "track": 0,
+          "order": 21,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 22,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 5280,
+          "track": 0,
+          "order": 23,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 24,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 5760,
+          "track": 0,
+          "order": 25,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 26,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 6240,
+          "track": 0,
+          "order": 27,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 6480,
+          "track": 0,
+          "order": 28,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 6720,
+          "track": 0,
+          "order": 29,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 6960,
+          "track": 0,
+          "order": 30,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 7200,
+          "track": 0,
+          "order": 31,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 32,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 33,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "meter-change",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/meter-change.mid",
+      "fixtureSha256": "9cfe9680fd6f34c0b464a2ab068b1d5bf4b82c65bfdf6a395c8738e8f35ec21c",
+      "expectedPath": "protocol/v1/expected/meter-change.json",
+      "expectedSha256": "7a8301060199d9146d14490afa376c21363ca63551996798c62315273f403370",
+      "midiType": 1,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 0,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 240,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 480,
+          "track": 0,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 960,
+          "track": 0,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 1920,
+          "track": 0,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 9,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 2400,
+          "track": 0,
+          "order": 10,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 11,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 12,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 13,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 3360,
+          "track": 0,
+          "order": 14,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 15,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 3840,
+          "track": 0,
+          "order": 16,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 17,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 18,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 19,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 4800,
+          "track": 0,
+          "order": 20,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 21,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 5280,
+          "track": 0,
+          "order": 22,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 23,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 5760,
+          "track": 0,
+          "order": 24,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 25,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 6240,
+          "track": 0,
+          "order": 26,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 6480,
+          "track": 0,
+          "order": 27,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 6720,
+          "track": 0,
+          "order": 28,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 6960,
+          "track": 0,
+          "order": 29,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 7200,
+          "track": 0,
+          "order": 30,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 31,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 7680,
+          "track": 0,
+          "order": 32,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 8040,
+          "track": 0,
+          "order": 33,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 8400,
+          "track": 0,
+          "order": 34,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 8760,
+          "track": 0,
+          "order": 35,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 9120,
+          "track": 0,
+          "order": 36,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 9480,
+          "track": 0,
+          "order": 37,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 9840,
+          "track": 0,
+          "order": 38,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 10200,
+          "track": 0,
+          "order": 39,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 10560,
+          "track": 0,
+          "order": 40,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 10920,
+          "track": 0,
+          "order": 41,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 11280,
+          "track": 0,
+          "order": 42,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 11640,
+          "track": 0,
+          "order": 43,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 12000,
+          "track": 0,
+          "order": 44,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 12360,
+          "track": 0,
+          "order": 45,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 12720,
+          "track": 0,
+          "order": 46,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 13080,
+          "track": 0,
+          "order": 47,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 13080,
+          "track": 0,
+          "order": 48,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "ambiguous-short",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/ambiguous-short.mid",
+      "fixtureSha256": "58d2646b14bf69a9360707da1edf4222402ec943cdd362b26079e1ad8664abe4",
+      "expectedPath": "protocol/v1/expected/ambiguous-short.json",
+      "expectedSha256": "13f49f149934da7421ba4bf69cb120906e51a80c14a5cea24490b350a0268703",
+      "midiType": 1,
+      "expectedStatus": "ambiguous",
+      "events": [
+        {
+          "tick": 0,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 59,
+          "velocity": 80
+        },
+        {
+          "tick": 240,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 59,
+          "velocity": 0
+        },
+        {
+          "tick": 240,
+          "track": 0,
+          "order": 2,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "tie-one-bar",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/tie-one-bar.mid",
+      "fixtureSha256": "2955a587fdd6ae2b97635f38caa8fa6e3ed65b9841c64c0f7faa13848b08c427",
+      "expectedPath": "protocol/v1/expected/tie-one-bar.json",
+      "expectedSha256": "eb2b42217df10e2cf2c1bcbedeafe2925be79d94fa5e0bad96df320cf53cb1e4",
+      "midiType": 1,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 0,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 240,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 480,
+          "track": 0,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 960,
+          "track": 0,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 1800,
+          "track": 0,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 72,
+          "velocity": 70
+        },
+        {
+          "tick": 1920,
+          "track": 0,
+          "order": 9,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 2040,
+          "track": 0,
+          "order": 10,
+          "type": "note_off",
+          "channel": 0,
+          "note": 72,
+          "velocity": 0
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 11,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 2400,
+          "track": 0,
+          "order": 12,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 13,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 14,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 15,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 3360,
+          "track": 0,
+          "order": 16,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 17,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 3840,
+          "track": 0,
+          "order": 18,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 19,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 20,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 21,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 4800,
+          "track": 0,
+          "order": 22,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 23,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 5280,
+          "track": 0,
+          "order": 24,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 25,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 5760,
+          "track": 0,
+          "order": 26,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 27,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 6240,
+          "track": 0,
+          "order": 28,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 6480,
+          "track": 0,
+          "order": 29,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 6720,
+          "track": 0,
+          "order": 30,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 6960,
+          "track": 0,
+          "order": 31,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 7200,
+          "track": 0,
+          "order": 32,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 33,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 34,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "tie-many-bars",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/tie-many-bars.mid",
+      "fixtureSha256": "7ceaeb1bf739227833da874131f50eab2e55e6c8542bf722e7fba3cdce852e72",
+      "expectedPath": "protocol/v1/expected/tie-many-bars.json",
+      "expectedSha256": "b6864139a538b208e1b18249fbce61e0a929bbc4bd0f1bbf1c4cbe0e2e29d76a",
+      "midiType": 1,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 0,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 240,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 480,
+          "track": 0,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 960,
+          "track": 0,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 1800,
+          "track": 0,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 48,
+          "velocity": 70
+        },
+        {
+          "tick": 1920,
+          "track": 0,
+          "order": 9,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 10,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 2400,
+          "track": 0,
+          "order": 11,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 12,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 13,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 14,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 3360,
+          "track": 0,
+          "order": 15,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 16,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 3840,
+          "track": 0,
+          "order": 17,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 18,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 19,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 20,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 4800,
+          "track": 0,
+          "order": 21,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 22,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 5280,
+          "track": 0,
+          "order": 23,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 24,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 5760,
+          "track": 0,
+          "order": 25,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 26,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 27,
+          "type": "note_off",
+          "channel": 0,
+          "note": 48,
+          "velocity": 0
+        },
+        {
+          "tick": 6240,
+          "track": 0,
+          "order": 28,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 6480,
+          "track": 0,
+          "order": 29,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 6720,
+          "track": 0,
+          "order": 30,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 6960,
+          "track": 0,
+          "order": 31,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 7200,
+          "track": 0,
+          "order": 32,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 33,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 34,
+          "type": "end_of_track"
+        }
+      ]
+    },
+    {
+      "id": "multitrack-simultaneous",
+      "required": true,
+      "fixturePath": "protocol/v1/fixtures/multitrack-simultaneous.mid",
+      "fixtureSha256": "df3c6e9761b0c66e3c22cca6d592e493bc96af88d10daee7e3c5583c609fc8a3",
+      "expectedPath": "protocol/v1/expected/multitrack-simultaneous.json",
+      "expectedSha256": "b641277eb15f8ff0515c0aefef5799de4522210f43862c7f2eaa5d4a7cd0e7e4",
+      "midiType": 1,
+      "expectedStatus": "recognized",
+      "events": [
+        {
+          "tick": 0,
+          "track": 0,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 0,
+          "track": 1,
+          "order": 0,
+          "type": "note_on",
+          "channel": 0,
+          "note": 72,
+          "velocity": 63
+        },
+        {
+          "tick": 240,
+          "track": 0,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 240,
+          "track": 1,
+          "order": 1,
+          "type": "note_off",
+          "channel": 0,
+          "note": 72,
+          "velocity": 0
+        },
+        {
+          "tick": 480,
+          "track": 0,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 480,
+          "track": 1,
+          "order": 2,
+          "type": "note_on",
+          "channel": 0,
+          "note": 73,
+          "velocity": 32
+        },
+        {
+          "tick": 720,
+          "track": 0,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 720,
+          "track": 1,
+          "order": 3,
+          "type": "note_off",
+          "channel": 0,
+          "note": 73,
+          "velocity": 0
+        },
+        {
+          "tick": 960,
+          "track": 0,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 960,
+          "track": 1,
+          "order": 4,
+          "type": "note_on",
+          "channel": 0,
+          "note": 74,
+          "velocity": 47
+        },
+        {
+          "tick": 1200,
+          "track": 0,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 1200,
+          "track": 1,
+          "order": 5,
+          "type": "note_off",
+          "channel": 0,
+          "note": 74,
+          "velocity": 0
+        },
+        {
+          "tick": 1440,
+          "track": 0,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 1440,
+          "track": 1,
+          "order": 6,
+          "type": "note_on",
+          "channel": 0,
+          "note": 75,
+          "velocity": 32
+        },
+        {
+          "tick": 1680,
+          "track": 0,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 1680,
+          "track": 1,
+          "order": 7,
+          "type": "note_off",
+          "channel": 0,
+          "note": 75,
+          "velocity": 0
+        },
+        {
+          "tick": 1920,
+          "track": 0,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 1920,
+          "track": 1,
+          "order": 8,
+          "type": "note_on",
+          "channel": 0,
+          "note": 72,
+          "velocity": 63
+        },
+        {
+          "tick": 2160,
+          "track": 0,
+          "order": 9,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 2160,
+          "track": 1,
+          "order": 9,
+          "type": "note_off",
+          "channel": 0,
+          "note": 72,
+          "velocity": 0
+        },
+        {
+          "tick": 2400,
+          "track": 0,
+          "order": 10,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 2400,
+          "track": 1,
+          "order": 10,
+          "type": "note_on",
+          "channel": 0,
+          "note": 73,
+          "velocity": 32
+        },
+        {
+          "tick": 2640,
+          "track": 0,
+          "order": 11,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 2640,
+          "track": 1,
+          "order": 11,
+          "type": "note_off",
+          "channel": 0,
+          "note": 73,
+          "velocity": 0
+        },
+        {
+          "tick": 2880,
+          "track": 0,
+          "order": 12,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 2880,
+          "track": 1,
+          "order": 12,
+          "type": "note_on",
+          "channel": 0,
+          "note": 74,
+          "velocity": 47
+        },
+        {
+          "tick": 3120,
+          "track": 0,
+          "order": 13,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 3120,
+          "track": 1,
+          "order": 13,
+          "type": "note_off",
+          "channel": 0,
+          "note": 74,
+          "velocity": 0
+        },
+        {
+          "tick": 3360,
+          "track": 0,
+          "order": 14,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 3360,
+          "track": 1,
+          "order": 14,
+          "type": "note_on",
+          "channel": 0,
+          "note": 75,
+          "velocity": 32
+        },
+        {
+          "tick": 3600,
+          "track": 0,
+          "order": 15,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 3600,
+          "track": 1,
+          "order": 15,
+          "type": "note_off",
+          "channel": 0,
+          "note": 75,
+          "velocity": 0
+        },
+        {
+          "tick": 3840,
+          "track": 0,
+          "order": 16,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 3840,
+          "track": 1,
+          "order": 16,
+          "type": "note_on",
+          "channel": 0,
+          "note": 72,
+          "velocity": 63
+        },
+        {
+          "tick": 4080,
+          "track": 0,
+          "order": 17,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 4080,
+          "track": 1,
+          "order": 17,
+          "type": "note_off",
+          "channel": 0,
+          "note": 72,
+          "velocity": 0
+        },
+        {
+          "tick": 4320,
+          "track": 0,
+          "order": 18,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 4320,
+          "track": 1,
+          "order": 18,
+          "type": "note_on",
+          "channel": 0,
+          "note": 73,
+          "velocity": 32
+        },
+        {
+          "tick": 4560,
+          "track": 0,
+          "order": 19,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 4560,
+          "track": 1,
+          "order": 19,
+          "type": "note_off",
+          "channel": 0,
+          "note": 73,
+          "velocity": 0
+        },
+        {
+          "tick": 4800,
+          "track": 0,
+          "order": 20,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 4800,
+          "track": 1,
+          "order": 20,
+          "type": "note_on",
+          "channel": 0,
+          "note": 74,
+          "velocity": 47
+        },
+        {
+          "tick": 5040,
+          "track": 0,
+          "order": 21,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 5040,
+          "track": 1,
+          "order": 21,
+          "type": "note_off",
+          "channel": 0,
+          "note": 74,
+          "velocity": 0
+        },
+        {
+          "tick": 5280,
+          "track": 0,
+          "order": 22,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 5280,
+          "track": 1,
+          "order": 22,
+          "type": "note_on",
+          "channel": 0,
+          "note": 75,
+          "velocity": 32
+        },
+        {
+          "tick": 5520,
+          "track": 0,
+          "order": 23,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 5520,
+          "track": 1,
+          "order": 23,
+          "type": "note_off",
+          "channel": 0,
+          "note": 75,
+          "velocity": 0
+        },
+        {
+          "tick": 5760,
+          "track": 0,
+          "order": 24,
+          "type": "note_on",
+          "channel": 0,
+          "note": 60,
+          "velocity": 127
+        },
+        {
+          "tick": 5760,
+          "track": 1,
+          "order": 24,
+          "type": "note_on",
+          "channel": 0,
+          "note": 72,
+          "velocity": 63
+        },
+        {
+          "tick": 6000,
+          "track": 0,
+          "order": 25,
+          "type": "note_off",
+          "channel": 0,
+          "note": 60,
+          "velocity": 0
+        },
+        {
+          "tick": 6000,
+          "track": 1,
+          "order": 25,
+          "type": "note_off",
+          "channel": 0,
+          "note": 72,
+          "velocity": 0
+        },
+        {
+          "tick": 6240,
+          "track": 0,
+          "order": 26,
+          "type": "note_on",
+          "channel": 0,
+          "note": 61,
+          "velocity": 64
+        },
+        {
+          "tick": 6240,
+          "track": 1,
+          "order": 26,
+          "type": "note_on",
+          "channel": 0,
+          "note": 73,
+          "velocity": 32
+        },
+        {
+          "tick": 6480,
+          "track": 0,
+          "order": 27,
+          "type": "note_off",
+          "channel": 0,
+          "note": 61,
+          "velocity": 0
+        },
+        {
+          "tick": 6480,
+          "track": 1,
+          "order": 27,
+          "type": "note_off",
+          "channel": 0,
+          "note": 73,
+          "velocity": 0
+        },
+        {
+          "tick": 6720,
+          "track": 0,
+          "order": 28,
+          "type": "note_on",
+          "channel": 0,
+          "note": 62,
+          "velocity": 95
+        },
+        {
+          "tick": 6720,
+          "track": 1,
+          "order": 28,
+          "type": "note_on",
+          "channel": 0,
+          "note": 74,
+          "velocity": 47
+        },
+        {
+          "tick": 6960,
+          "track": 0,
+          "order": 29,
+          "type": "note_off",
+          "channel": 0,
+          "note": 62,
+          "velocity": 0
+        },
+        {
+          "tick": 6960,
+          "track": 1,
+          "order": 29,
+          "type": "note_off",
+          "channel": 0,
+          "note": 74,
+          "velocity": 0
+        },
+        {
+          "tick": 7200,
+          "track": 0,
+          "order": 30,
+          "type": "note_on",
+          "channel": 0,
+          "note": 63,
+          "velocity": 64
+        },
+        {
+          "tick": 7200,
+          "track": 1,
+          "order": 30,
+          "type": "note_on",
+          "channel": 0,
+          "note": 75,
+          "velocity": 32
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 31,
+          "type": "note_off",
+          "channel": 0,
+          "note": 63,
+          "velocity": 0
+        },
+        {
+          "tick": 7440,
+          "track": 0,
+          "order": 32,
+          "type": "end_of_track"
+        },
+        {
+          "tick": 7440,
+          "track": 1,
+          "order": 31,
+          "type": "note_off",
+          "channel": 0,
+          "note": 75,
+          "velocity": 0
+        },
+        {
+          "tick": 7440,
+          "track": 1,
+          "order": 32,
+          "type": "end_of_track"
+        }
+      ]
+    }
+  ]
+}

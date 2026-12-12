@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://researcheros.local/schema/midi-notation-v1.schema.json",
+  "title": "MIDI notation document v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "status", "ppq", "endTick", "notes", "barsTicks", "meter", "meterConfidence", "meterSegments"],
+  "properties": {
+    "schemaVersion": {"const": "1.0"},
+    "status": {"enum": ["recognized", "partial", "ambiguous"]},
+    "ppq": {"type": "integer", "minimum": 1, "multipleOf": 12},
+    "endTick": {"type": "integer", "minimum": 0},
+    "notes": {"type": "array", "items": {"$ref": "#/$defs/note"}},
+    "barsTicks": {"type": "array", "items": {"type": "integer", "minimum": 0}, "uniqueItems": true},
+    "meter": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/meter"}]},
+    "meterConfidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "meterSegments": {"type": "array", "minItems": 1, "items": {"oneOf": [{"$ref": "#/$defs/recognizedSegment"}, {"$ref": "#/$defs/ambiguousSegment"}]}},
+    "tonic": {"$ref": "#/$defs/tonic"},
+    "zoom": {"type": "string", "pattern": "^-?[0-9]+(?:\\.[0-9]+)?$"},
+    "barOffsets": {"type": "array", "items": {"type": "number"}},
+    "breaks": {"type": "array", "items": {"type": "integer", "minimum": 0}, "uniqueItems": true},
+    "barShifted": {"type": "array", "items": {"type": "boolean"}}
+  },
+  "$defs": {
+    "meter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numerator", "denominator"],
+      "properties": {
+        "numerator": {"type": "integer"},
+        "denominator": {"type": "integer"}
+      }
+    },
+    "candidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numerator", "denominator", "phaseTick", "onsetError", "accentError", "totalError", "uniqueOnsets", "fullBars"],
+      "properties": {
+        "numerator": {"type": "integer"},
+        "denominator": {"type": "integer"},
+        "phaseTick": {"type": "integer", "minimum": 0},
+        "onsetError": {"type": "number", "minimum": 0, "maximum": 1},
+        "accentError": {"type": "number", "minimum": 0, "maximum": 1},
+        "totalError": {"type": "number", "minimum": 0, "maximum": 1},
+        "uniqueOnsets": {"type": "integer", "minimum": 0},
+        "fullBars": {"type": "integer", "minimum": 0}
+      }
+    },
+    "rejectedCandidate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["numerator", "denominator", "reason", "uniqueOnsets", "fullBars"],
+      "properties": {
+        "numerator": {"type": "integer"},
+        "denominator": {"type": "integer"},
+        "reason": {"enum": ["insufficient_onsets", "insufficient_full_bars"]},
+        "uniqueOnsets": {"type": "integer", "minimum": 0},
+        "fullBars": {"type": "integer", "minimum": 0}
+      }
+    },
+    "recognizedSegment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startTick", "status", "numerator", "denominator", "confidence"],
+      "properties": {
+        "startTick": {"type": "integer", "minimum": 0},
+        "status": {"const": "recognized"},
+        "numerator": {"type": "integer"},
+        "denominator": {"type": "integer"},
+        "confidence": {"type": "number", "exclusiveMinimum": 0, "maximum": 1}
+      }
+    },
+    "ambiguousSegment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["startTick", "status", "numerator", "denominator", "confidence", "candidates", "rejectedCandidates"],
+      "properties": {
+        "startTick": {"type": "integer", "minimum": 0},
+        "status": {"const": "ambiguous"},
+        "numerator": {"type": "null"},
+        "denominator": {"type": "null"},
+        "confidence": {"const": 0},
+        "candidates": {"type": "array", "items": {"$ref": "#/$defs/candidate"}},
+        "rejectedCandidates": {"type": "array", "items": {"$ref": "#/$defs/rejectedCandidate"}}
+      }
+    },
+    "note": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["p", "start", "dur", "vel", "enabled", "sourceStartTick", "sourceEndTick", "quantizedStartTick", "quantizedEndTick", "barIndex", "barOffsetTick", "sourceNoteId", "hand", "tieSegment"],
+      "properties": {
+        "p": {"type": "integer", "minimum": 0, "maximum": 127},
+        "start": {"type": "integer", "minimum": 0},
+        "dur": {"type": "integer", "minimum": 1},
+        "vel": {"type": "integer", "minimum": 0, "maximum": 127},
+        "enabled": {"type": "boolean"},
+        "sourceStartTick": {"type": "integer", "minimum": 0},
+        "sourceEndTick": {"type": "integer", "minimum": 1},
+        "quantizedStartTick": {"type": ["integer", "null"], "minimum": 0},
+        "quantizedEndTick": {"type": ["integer", "null"], "minimum": 0},
+        "barIndex": {"type": ["integer", "null"], "minimum": 0},
+        "barOffsetTick": {"type": ["integer", "null"], "minimum": 0},
+        "sourceNoteId": {"type": "string", "pattern": "^n-[0-9]{6}$"},
+        "hand": {"enum": ["right", "left"]},
+        "tieSegment": {"enum": ["single", "start", "middle", "end"]}
+      }
+    },
+    "tonic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "pc", "name", "acc", "loss"],
+      "properties": {
+        "mode": {"enum": ["M", "m"]},
+        "pc": {"type": "integer", "minimum": 0, "maximum": 11},
+        "name": {"type": "string"},
+        "acc": {"type": "integer"},
+        "loss": {"type": "number", "minimum": 0}
+      }
+    }
+  }
+}

@@ -1,0 +1,11 @@
+koi-structure/
+.koi-sync-worktree/
+.koi-sync-bootstrap/
+.venv-v1/
+.tools/
+artifacts/
+__pycache__/
+*.pyc
+.cache/
+data/*
+!data/manifest.json

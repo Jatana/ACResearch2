@@ -1,0 +1,19 @@
+{
+  "protocolVersion": "1",
+  "approvalMethod": "manual_review_against_protocol_specification",
+  "approvedOn": "2026-12-09",
+  "cases": [
+    {"id": "meter-44", "expectedSha256": "49c7eafa5621ed5399e50cecdc2bc3b0dabe4dfc7d5d6e4f3e880809fe9ea758"},
+    {"id": "meter-34", "expectedSha256": "3af29d82931d456c12692eb50e31bfb976824b6490d5f205b0af367d179cdcb7"},
+    {"id": "meter-68", "expectedSha256": "f2eacf81dded3731f7bdba84a7ca2a9ecec8fd71766ecc4aab511c2db81afdc0"},
+    {"id": "leading-rest", "expectedSha256": "5fa4854e26b6823992e34f71bfa434572af68b1bab893a5aaa987cd569db9b81"},
+    {"id": "pickup", "expectedSha256": "a7c9d61abc24166aa96477ae780cf7e27add5de6c055a82683ef82a9d8944081"},
+    {"id": "shifted-phase", "expectedSha256": "a4ad868f38f67e8834586bc23ee9e8ed57fad87c1d9b32f75194279cea7578de"},
+    {"id": "conflicting-meta", "expectedSha256": "5db3f4fdc3ac5f3832f4fe68638ed05fec969f0358dfc5b265e9572b5754eade"},
+    {"id": "meter-change", "expectedSha256": "7a8301060199d9146d14490afa376c21363ca63551996798c62315273f403370"},
+    {"id": "ambiguous-short", "expectedSha256": "13f49f149934da7421ba4bf69cb120906e51a80c14a5cea24490b350a0268703"},
+    {"id": "tie-one-bar", "expectedSha256": "eb2b42217df10e2cf2c1bcbedeafe2925be79d94fa5e0bad96df320cf53cb1e4"},
+    {"id": "tie-many-bars", "expectedSha256": "b6864139a538b208e1b18249fbce61e0a929bbc4bd0f1bbf1c4cbe0e2e29d76a"},
+    {"id": "multitrack-simultaneous", "expectedSha256": "b641277eb15f8ff0515c0aefef5799de4522210f43862c7f2eaa5d4a7cd0e7e4"}
+  ]
+}

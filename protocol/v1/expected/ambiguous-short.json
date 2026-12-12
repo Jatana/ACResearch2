@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "1.0",
+  "status": "ambiguous",
+  "ppq": 480,
+  "endTick": 240,
+  "notes": [
+    {
+      "p": 59,
+      "start": 0,
+      "dur": 240,
+      "vel": 80,
+      "enabled": true,
+      "sourceStartTick": 0,
+      "sourceEndTick": 240,
+      "quantizedStartTick": null,
+      "quantizedEndTick": null,
+      "barIndex": null,
+      "barOffsetTick": null,
+      "sourceNoteId": "n-000001",
+      "hand": "left",
+      "tieSegment": "single"
+    }
+  ],
+  "barsTicks": [],
+  "meter": null,
+  "meterConfidence": 0,
+  "meterSegments": [
+    {
+      "startTick": 0,
+      "status": "ambiguous",
+      "numerator": null,
+      "denominator": null,
+      "confidence": 0,
+      "candidates": [],
+      "rejectedCandidates": [
+        {
+          "numerator": 2,
+          "denominator": 4,
+          "reason": "insufficient_onsets",
+          "uniqueOnsets": 1,
+          "fullBars": 0
+        },
+        {
+          "numerator": 3,
+          "denominator": 4,
+          "reason": "insufficient_onsets",
+          "uniqueOnsets": 1,
+          "fullBars": 0
+        },
+        {
+          "numerator": 4,
+          "denominator": 4,
+          "reason": "insufficient_onsets",
+          "uniqueOnsets": 1,
+          "fullBars": 0
+        },
+        {
+          "numerator": 6,
+          "denominator": 8,
+          "reason": "insufficient_onsets",
+          "uniqueOnsets": 1,
+          "fullBars": 0
+        },
+        {
+          "numerator": 9,
+          "denominator": 8,
+          "reason": "insufficient_onsets",
+          "uniqueOnsets": 1,
+          "fullBars": 0
+        },
+        {
+          "numerator": 12,
+          "denominator": 8,
+          "reason": "insufficient_onsets",
+          "uniqueOnsets": 1,
+          "fullBars": 0
+        }
+      ]
+    }
+  ]
+}

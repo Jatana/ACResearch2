@@ -1,0 +1,39 @@
+{
+  "schemaVersion": "1.0",
+  "status": "partial",
+  "ppq": 480,
+  "endTick": 6720,
+  "notes": [
+    {"p": 64, "start": 0, "dur": 120, "vel": 96, "enabled": true, "sourceStartTick": 0, "sourceEndTick": 120, "quantizedStartTick": null, "quantizedEndTick": null, "barIndex": null, "barOffsetTick": null, "sourceNoteId": "n-000001", "hand": "right", "tieSegment": "single"},
+    {"p": 64, "start": 480, "dur": 120, "vel": 96, "enabled": true, "sourceStartTick": 480, "sourceEndTick": 600, "quantizedStartTick": null, "quantizedEndTick": null, "barIndex": null, "barOffsetTick": null, "sourceNoteId": "n-000002", "hand": "right", "tieSegment": "single"},
+    {"p": 64, "start": 960, "dur": 120, "vel": 96, "enabled": true, "sourceStartTick": 960, "sourceEndTick": 1080, "quantizedStartTick": null, "quantizedEndTick": null, "barIndex": null, "barOffsetTick": null, "sourceNoteId": "n-000003", "hand": "right", "tieSegment": "single"},
+    {"p": 64, "start": 1440, "dur": 120, "vel": 96, "enabled": true, "sourceStartTick": 1440, "sourceEndTick": 1560, "quantizedStartTick": null, "quantizedEndTick": null, "barIndex": null, "barOffsetTick": null, "sourceNoteId": "n-000004", "hand": "right", "tieSegment": "single"},
+    {"p": 64, "start": 3840, "dur": 720, "vel": 96, "enabled": true, "sourceStartTick": 3840, "sourceEndTick": 4560, "quantizedStartTick": null, "quantizedEndTick": null, "barIndex": null, "barOffsetTick": null, "sourceNoteId": "n-000005", "hand": "right", "tieSegment": "single"},
+    {"p": 64, "start": 4560, "dur": 720, "vel": 96, "enabled": true, "sourceStartTick": 4560, "sourceEndTick": 5280, "quantizedStartTick": null, "quantizedEndTick": null, "barIndex": null, "barOffsetTick": null, "sourceNoteId": "n-000006", "hand": "right", "tieSegment": "single"},
+    {"p": 64, "start": 5280, "dur": 720, "vel": 96, "enabled": true, "sourceStartTick": 5280, "sourceEndTick": 6000, "quantizedStartTick": null, "quantizedEndTick": null, "barIndex": null, "barOffsetTick": null, "sourceNoteId": "n-000007", "hand": "right", "tieSegment": "single"},
+    {"p": 64, "start": 6000, "dur": 720, "vel": 96, "enabled": true, "sourceStartTick": 6000, "sourceEndTick": 6720, "quantizedStartTick": null, "quantizedEndTick": null, "barIndex": null, "barOffsetTick": null, "sourceNoteId": "n-000008", "hand": "right", "tieSegment": "single"}
+  ],
+  "barsTicks": [],
+  "meter": {"numerator": 4, "denominator": 4},
+  "meterConfidence": 0.5,
+  "meterSegments": [
+    {"startTick": 0, "status": "recognized", "numerator": 4, "denominator": 4, "confidence": 0.5},
+    {
+      "startTick": 3840,
+      "status": "ambiguous",
+      "numerator": null,
+      "denominator": null,
+      "confidence": 0,
+      "candidates": [
+        {"numerator": 2, "denominator": 4, "phaseTick": 3840, "onsetError": 0.2, "accentError": 0.4, "totalError": 0.3, "uniqueOnsets": 4, "fullBars": 3},
+        {"numerator": 3, "denominator": 4, "phaseTick": 3840, "onsetError": 0.2, "accentError": 0.4, "totalError": 0.3, "uniqueOnsets": 4, "fullBars": 2},
+        {"numerator": 6, "denominator": 8, "phaseTick": 3840, "onsetError": 0.2, "accentError": 0.4, "totalError": 0.3, "uniqueOnsets": 4, "fullBars": 2}
+      ],
+      "rejectedCandidates": [
+        {"numerator": 4, "denominator": 4, "reason": "insufficient_full_bars", "uniqueOnsets": 4, "fullBars": 1},
+        {"numerator": 9, "denominator": 8, "reason": "insufficient_full_bars", "uniqueOnsets": 4, "fullBars": 1},
+        {"numerator": 12, "denominator": 8, "reason": "insufficient_full_bars", "uniqueOnsets": 4, "fullBars": 1}
+      ]
+    }
+  ]
+}
