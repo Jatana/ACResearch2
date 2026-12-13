@@ -1,0 +1,29 @@
+{
+  "worker_id": "w02",
+  "findings": [
+    {
+      "paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "paper_url": "https://arxiv.org/abs/2410.00210",
+      "answer": "The study used the ASAP dataset for training and evaluation, retaining 967 expert-piano performances with corresponding MusicXML scores after rejecting 100 problematic instances. It also constructed an unpaired dataset of 58,646 public-domain MusicXML files from Musescore; MAPS was explicitly not used.",
+      "solution_summary": "The approach combines labeled, beat-aligned ASAP performance/score pairs with a large filtered collection of unpaired MusicXML scores.",
+      "quotes": [
+        {
+          "text": "To overcome these limitations, we use the ASAP dataset [41] for training and evaluation. It contains 1067 pieces of P-MIDI recorded from expert piano performances and corresponding high-fidelity MusicXML scores. Performance and scores are aligned with beat-level annotations, which are significantly cheaper to obtain than note-level alignments.",
+          "why": "Establishes that ASAP was the labeled training and evaluation dataset and describes its contents and alignment."
+        },
+        {
+          "text": "After manually inspecting the dataset, we reject 100 instances due to poor alignment or data corruption, leaving 967 performances.",
+          "why": "Proves the final number of retained ASAP performances."
+        },
+        {
+          "text": "To complement this labeled dataset, we also construct an unpaired dataset consisting of 58,646 public domain MusicXML files from Musescore, without corresponding P-MIDI. These scores are filtered for overlap with the labeled dataset to avoid data leakage.",
+          "why": "Establishes the source, size, type, and filtering of the unpaired dataset."
+        },
+        {
+          "text": "Unlike prior PM2S systems [14, 18, 19], we do not use the MAPS [40] dataset in our experiments, as performance data contained therein is not representative of real-world P-MIDI.",
+          "why": "Confirms that MAPS was not used."
+        }
+      ]
+    }
+  ]
+}

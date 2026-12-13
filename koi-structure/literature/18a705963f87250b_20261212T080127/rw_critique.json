@@ -1,0 +1,19 @@
+{
+  "rounds": [
+    {
+      "round": 1,
+      "draft": "related_work.draft.md",
+      "answers_question": true,
+      "score": 97,
+      "summary": "The draft directly proposes a coherent hybrid conversion method and clearly distinguishes offline modeling from real-time deployment. All supported design facets in the supplied evidence framing are represented, and the synthesis is correctly identified as a proposal rather than an evaluated configuration.",
+      "gaps": [],
+      "comments": [],
+      "pass": true,
+      "critic_backend": "codex",
+      "critic_role": "independent RW Critic"
+    }
+  ],
+  "final_round": 1,
+  "final_score": 97,
+  "pass": true
+}

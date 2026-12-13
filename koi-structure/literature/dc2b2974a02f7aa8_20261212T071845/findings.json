@@ -1,0 +1,50 @@
+{
+  "findings": [
+    {
+      "worker_id": "w01",
+      "paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "paper_url": "https://arxiv.org/abs/2410.00210",
+      "answer": "A Transformer performs sequence-to-sequence translation from performance MIDI to a score, using compound tokens that quantize continuous values.",
+      "solution_summary": "Transformer sequence-to-sequence conversion with compound-token quantization.",
+      "quotes": [
+        {"text": "modern transformer-based architecture", "why": "Identifies the neural architecture."},
+        {"text": "sequence-tosequence translation rather than note-wise classification", "why": "Identifies the task formulation."},
+        {"text": "custom tokenization stage based on compound tokens", "why": "Identifies score serialization."}
+      ]
+    },
+    {
+      "worker_id": "w02",
+      "paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "paper_url": "https://www.zotero.org/users/22906702/items/B4YMS9T3",
+      "answer": "A CRNN tracks beats to quantize expressive timing, predicts quantized times for all notes, and estimates score attributes such as key, meter, and hand part.",
+      "solution_summary": "CRNN neural beat tracking and note quantization with signature and hand-part prediction.",
+      "quotes": [
+        {"text": "we propose a MIDI-to-score quantisation method using a convolutional-recurrent neural network (CRNN) trained on MIDI note sequences to predict whether notes are on beats.", "why": "Supports the CRNN beat-tracking method."},
+        {"text": "Then, we expand the CRNN model to predict the quantised times for all beat and non-beat notes.", "why": "Supports quantized-time prediction."}
+      ]
+    },
+    {
+      "worker_id": "w03",
+      "paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "paper_url": "https://arxiv.org/abs/2611.38049",
+      "answer": "A strictly causal event-synchronous model updates notation after every note, learns from an offline teacher through note-aligned distillation, and can combine immediate output with periodic offline refinement.",
+      "solution_summary": "Causal online transcription with note-aligned knowledge distillation and periodic offline refinement.",
+      "quotes": [
+        {"text": "updates the score after every note with zero lookahead", "why": "Supports causal online conversion."},
+        {"text": "note-aligned knowledge distillation from an offline teacher", "why": "Supports the training method."},
+        {"text": "immediate online predictions with periodic offline refinement", "why": "Supports the hybrid design."}
+      ]
+    },
+    {
+      "worker_id": "w04",
+      "paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "paper_url": "https://arxiv.org/abs/2610.21467",
+      "answer": "A Dual-Encoder Transformer jointly models notes and metric frames, exchanges context through bidirectional cross-attention, and autoregressively predicts structured score attributes.",
+      "solution_summary": "Dual note/frame Transformer encoding with cross-attention, metrical tracking, and autoregressive score-attribute decoding.",
+      "quotes": [
+        {"text": "jointly learns note-level performance MIDI-to-score (PM2S) transcription and frame-level beat and downbeat tracking.", "why": "Supports joint note and metrical modeling."},
+        {"text": "Bidirectional cross-attention connects note and frame encoders", "why": "Supports the dual-encoder interaction."}
+      ]
+    }
+  ]
+}

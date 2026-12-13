@@ -1,0 +1,26 @@
+{
+  "worker_id": "w03",
+  "judgments": [
+    {
+      "their_paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "my_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "similar": true,
+      "confidence": 0.92,
+      "rationale": "Both use explicitly predicted metric structure—beats and note placement relative to them—to convert expressive timing into quantised notation."
+    },
+    {
+      "their_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "my_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "similar": true,
+      "confidence": 0.74,
+      "rationale": "Both use autoregressive Transformer conversion into structured score attributes, although DuET adds separate note and frame representations."
+    },
+    {
+      "their_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "my_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "similar": false,
+      "confidence": 0.97,
+      "rationale": "Strict causality, knowledge distillation, and periodic offline refinement are absent from DuET's joint note-frame mechanism."
+    }
+  ]
+}

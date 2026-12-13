@@ -1,0 +1,38 @@
+{
+  "run_id": "dc2b2974a02f7aa8_20261212T071845",
+  "query_hash": "dc2b2974a02f7aa8",
+  "question": "What methods are used to convert MIDI into musical notation?",
+  "created_at": "2026-12-12T07:18:45Z",
+  "status": "staged",
+  "count": 4,
+  "papers": [
+    {
+      "title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "url": "https://www.zotero.org/users/22906702/items/B4YMS9T3",
+      "authors": "Lele Liu, Qiuqiang Kong, Veronica Morfi, Emmanouil Benetos",
+      "year": 2022,
+      "abstract": "Rhythm quantisation is an essential part of converting performance MIDI recordings into musical scores. Previous works on rhythm quantisation are limited to the use of probabilistic or statistical methods. In this paper, we propose a MIDI-to-score quantisation method using a convolutional-recurrent neural network (CRNN) trained on MIDI note sequences to predict whether notes are on beats. Then, we expand the CRNN model to predict the quantised times for all beat and non-beat notes. Furthermore, we enable the model to predict the key signatures, time signatures, and hand parts of all notes. Our proposed performance MIDI-to-score system achieves significantly better performance compared to commercial software evaluated on the MV2H metric. We release the toolbox for converting performance MIDI into MIDI scores at: https://github.com/cheriell/PM2S."
+    },
+    {
+      "title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "url": "https://arxiv.org/abs/2410.00210",
+      "authors": "Tim Beyer, Angela Dai",
+      "year": 2024,
+      "abstract": "The automated creation of accurate musical notation from an expressive human performance is a fundamental task in computational musicology. To this end, we present an endto-end deep learning approach that constructs detailed musical scores directly from real-world piano performanceMIDI files. We introduce a modern transformer-based architecture with a novel tokenized representation for symbolic music data. Framing the task as sequence-tosequence translation rather than note-wise classification reduces alignment requirements and annotation costs, while allowing the prediction of more concise and accurate notation. To serialize symbolic music data, we design a custom tokenization stage based on compound tokens that carefully quantizes continuous values. This technique preserves more score information while reducing sequence lengths by 3.5× compared to prior approaches. Using the transformer backbone, our method demonstrates better understanding of note values, rhythmic structure, and details such as staff assignment. When evaluated end-to-end using transcription metrics such as MUSTER, we achieve significant improvements over previous deep learning approaches and complex HMM-based state-of-the-art pipelines. Our method is also the first to directly predict notational details like trill marks or stem direction from performance data. Code and models are available onGitHub."
+    },
+    {
+      "title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "url": "https://arxiv.org/abs/2610.21467",
+      "authors": "Wei Zeng, Ye Wang",
+      "year": 2026,
+      "abstract": "Transcribing expressive piano performances into scores requires interpreting individual note timings within an underlying metrical structure. However, score attributes are associated with notes, whereas beats may occur without coincident note onsets. We introduce DuET, aDual-EncoderTransformer that jointly learns note-level performance MIDI-to-score (PM2S) transcription and frame-level beat and downbeat tracking. Bidirectional cross-attention connects note and frame encoders, while an autoregressive decoder alternates between their representations to predict structured score attributes. We further introduce TimeRoPE and Time–Pitch Rotary Positional Encoding (TPRoPE) to establish a shared performance-time reference and explicitly encode relative temporal and pitch relationships. Evaluations on ASAP, a classical piano dataset, and our curated Gangqinpu dataset, which spans multiple genres with a focus on popular piano music, demonstrate improvements in score timing and notated duration. Compared with the strongest baseline on each dataset, DuET reduces MUSTER mean error from 6.56% to 3.64% on Gangqinpu and from 11.30% to 11.22% on ASAP. Ablations support the benefits of framelevel context, time-based positional encoding, and decoder-history masking. Code, weights, and demos are available at https://github.com/wei-zeng98/DuET."
+    },
+    {
+      "title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "url": "https://arxiv.org/abs/2611.38049",
+      "authors": "Lynn Ye, Roger Dannenberg, Chris Donahue",
+      "year": 2026,
+      "abstract": "Turning a piano performance into conventional music notation requires recovering score structure from expressive performance timing. Here, we study performance-MIDI-toscore (PM2S) transcription, in which note pitches and timings captured by a digital instrument are converted into a musical score. Existing PM2S systems rely on the complete performance, precluding real-time applications such as live score visualization and interactive composition. We formulate strictly causal, event-synchronous PM2S and introduce an online model that updates the score after every note with zero lookahead and 1.75 ms average latency on consumer hardware. We further propose note-aligned knowledge distillation from an offline teacher, reducing the online model’s average transcription error from 13.49% to 12.65% under standard PM2S evaluation, approaching the teacher’s 11.39%. Their shared score representation enables a hybrid system that combines immediate online predictions with periodic offline refinement, achieving the best of both worlds1."
+    }
+  ]
+}

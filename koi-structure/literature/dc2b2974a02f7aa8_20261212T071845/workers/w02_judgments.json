@@ -1,0 +1,8 @@
+{
+  "worker_id": "w02",
+  "judgments": [
+    {"their_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers", "my_paper_title": null, "similar": false, "confidence": 0.93, "rationale": "End-to-end Transformer translation differs from CRNN beat tracking and quantized-time prediction."},
+    {"their_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation", "my_paper_title": null, "similar": false, "confidence": 0.96, "rationale": "Causal teacher-student transcription differs from CRNN beat classification and timing prediction."},
+    {"their_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription", "my_paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING", "similar": true, "confidence": 0.90, "rationale": "Both explicitly integrate beat or metrical tracking with note-level transcription so that meter supports rhythmic quantization."}
+  ]
+}

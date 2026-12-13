@@ -1,0 +1,180 @@
+{
+  "run_id": "18a705963f87250b_20261212T080127",
+  "query_hash": "18a705963f87250b",
+  "question": "What conversion method can you propose based on these articles?",
+  "created_at": "2026-12-12T08:01:27Z",
+  "completed_at": "2026-12-12T08:07:25Z",
+  "status": "completed",
+  "cluster_backend": "multi_agent",
+  "worker_count": 4,
+  "paper_count": 4,
+  "rw_critic_score": 97,
+  "source_scope": "Supplied titles, metadata, URLs, and abstracts; no claims require unprovided full text.",
+  "proposed_method": {
+    "name": "Hybrid metric-aware teacher–student PM2S conversion",
+    "summary": "An offline dual note/frame Transformer teacher generates quantised compound score tokens with metric and notation attributes; a note-aligned distilled causal student emits immediate per-note updates, followed by periodic offline refinement in the same score representation.",
+    "stages": [
+      "Encode performance-MIDI note events together with frame-level beat and downbeat context.",
+      "Fuse note and frame representations with bidirectional cross-attention and shared temporal/pitch positional encoding.",
+      "Autoregressively decode quantised compound score tokens and notation attributes.",
+      "Distil the offline teacher into a strictly causal event-synchronous student for zero-lookahead updates.",
+      "Periodically replace or correct online predictions with offline refinement through the shared representation."
+    ],
+    "evidence_limit": "This combination is a research proposal synthesized from the four abstracts, not a configuration evaluated by any one paper."
+  },
+  "clusters": [
+    {
+      "key": "offline-structured",
+      "label": "Metric-aware offline score reconstruction",
+      "description": "Learned offline conversion from expressive performance timing to structured notation through beat-aware quantisation, compact score-token generation, and joint note/frame modeling.",
+      "similarity_basis": "The methods infer structured score timing and attributes from performance MIDI with learned metric or autoregressive representations.",
+      "paper_titles": [
+        "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+        "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+        "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING"
+      ],
+      "papers": [
+        {
+          "title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+          "url": "https://arxiv.org/abs/2610.21467",
+          "authors": "Wei Zeng, Ye Wang",
+          "year": 2026,
+          "tldr": "Jointly encode notes and frame-level metric context, then decode score attributes with cross-attention and time–pitch positional encoding.",
+          "query_answer": "Use a dual-encoder Transformer with note and beat/downbeat streams, bidirectional cross-attention, alternating autoregressive decoding, and TimeRoPE/TPRoPE.",
+          "quotes": [
+            {"text": "We introduce DuET, aDual-EncoderTransformer that jointly learns note-level performance MIDI-to-score (PM2S) transcription and frame-level beat and downbeat tracking.", "why": "Supports joint note-level transcription and frame-level metric tracking."},
+            {"text": "Bidirectional cross-attention connects note and frame encoders, while an autoregressive decoder alternates between their representations to predict structured score attributes.", "why": "Supports the fusion and decoding mechanism."}
+          ]
+        },
+        {
+          "title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+          "url": "https://arxiv.org/abs/2410.00210",
+          "authors": "Tim Beyer, Angela Dai",
+          "year": 2024,
+          "tldr": "Translate performance MIDI directly to notation as a Transformer sequence-to-sequence task over quantised compound tokens.",
+          "query_answer": "Use an end-to-end Transformer with compound-token serialization to reduce alignment requirements while predicting detailed notation.",
+          "quotes": [
+            {"text": "Framing the task as sequence-tosequence translation rather than note-wise classification reduces alignment requirements and annotation costs, while allowing the prediction of more concise and accurate notation.", "why": "Supports the sequence-to-sequence formulation."},
+            {"text": "To serialize symbolic music data, we design a custom tokenization stage based on compound tokens that carefully quantizes continuous values.", "why": "Supports compound-token quantisation."}
+          ]
+        },
+        {
+          "title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+          "url": "https://www.zotero.org/users/22906702/items/B4YMS9T3",
+          "authors": "Lele Liu, Qiuqiang Kong, Veronica Morfi, Emmanouil Benetos",
+          "year": 2022,
+          "tldr": "Use a CRNN to detect beat placement, quantise all note times, and infer signatures and hand parts.",
+          "query_answer": "Use learned beat-aware rhythm quantisation as the timing front end, then predict quantised times and score-level attributes.",
+          "quotes": [
+            {"text": "In this paper, we propose a MIDI-to-score quantisation method using a convolutional-recurrent neural network (CRNN) trained on MIDI note sequences to predict whether notes are on beats.", "why": "Supports beat-aware CRNN quantisation."},
+            {"text": "Furthermore, we enable the model to predict the key signatures, time signatures, and hand parts of all notes.", "why": "Supports joint prediction of notation attributes."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "realtime-hybrid",
+      "label": "Causal online conversion with offline refinement",
+      "description": "Immediate zero-lookahead score updates from a causal student, improved through note-aligned distillation and periodic predictions from an offline teacher.",
+      "similarity_basis": "The defining mechanism is a shared score representation that supports both low-latency online inference and stronger offline correction.",
+      "paper_titles": [
+        "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation"
+      ],
+      "papers": [
+        {
+          "title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+          "url": "https://arxiv.org/abs/2611.38049",
+          "authors": "Lynn Ye, Roger Dannenberg, Chris Donahue",
+          "year": 2026,
+          "tldr": "Distil an offline teacher into a causal per-note model and periodically refine its immediate predictions offline.",
+          "query_answer": "Use a strictly causal event-synchronous student for live conversion, trained by note-aligned distillation from an offline teacher and coupled to periodic offline refinement.",
+          "quotes": [
+            {"text": "We formulate strictly causal, event-synchronous PM2S and introduce an online model that updates the score after every note with zero lookahead and 1.75 ms average latency on consumer hardware.", "why": "Supports live zero-lookahead conversion."},
+            {"text": "Their shared score representation enables a hybrid system that combines immediate online predictions with periodic offline refinement, achieving the best of both worlds1.", "why": "Supports the hybrid online/offline mechanism."}
+          ]
+        }
+      ]
+    }
+  ],
+  "paper_assignments": [
+    {
+      "paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "primary_cluster_key": "offline-structured",
+      "cluster_keys": ["offline-structured"],
+      "membership_scores": {"offline-structured": 0.96},
+      "rationale": "Joint note/frame metric modeling links beat-aware quantisation to structured Transformer decoding."
+    },
+    {
+      "paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "primary_cluster_key": "offline-structured",
+      "cluster_keys": ["offline-structured"],
+      "membership_scores": {"offline-structured": 0.90},
+      "rationale": "It supplies the end-to-end Transformer and compound-token decoding mechanism."
+    },
+    {
+      "paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "primary_cluster_key": "offline-structured",
+      "cluster_keys": ["offline-structured"],
+      "membership_scores": {"offline-structured": 0.90},
+      "rationale": "It supplies explicit beat-aware timing quantisation and score-attribute prediction."
+    },
+    {
+      "paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "primary_cluster_key": "realtime-hybrid",
+      "cluster_keys": ["realtime-hybrid"],
+      "membership_scores": {"realtime-hybrid": 0.99},
+      "rationale": "Its distinctive contribution is causal online inference, distillation, and periodic offline refinement."
+    }
+  ],
+  "papers": [
+    {
+      "title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "url": "https://arxiv.org/abs/2610.21467",
+      "authors": "Wei Zeng, Ye Wang",
+      "year": 2026,
+      "cluster_key": "offline-structured",
+      "primary_cluster_key": "offline-structured",
+      "cluster_keys": ["offline-structured"],
+      "tldr": "Jointly encode notes and frame-level metric context, then decode score attributes with cross-attention and time–pitch positional encoding.",
+      "query_answer": "Use a dual-encoder Transformer with note and beat/downbeat streams, bidirectional cross-attention, alternating autoregressive decoding, and TimeRoPE/TPRoPE.",
+      "quotes": [{"text": "We introduce DuET, aDual-EncoderTransformer that jointly learns note-level performance MIDI-to-score (PM2S) transcription and frame-level beat and downbeat tracking.", "why": "Supports joint note and metric encoding."}]
+    },
+    {
+      "title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "url": "https://arxiv.org/abs/2410.00210",
+      "authors": "Tim Beyer, Angela Dai",
+      "year": 2024,
+      "cluster_key": "offline-structured",
+      "primary_cluster_key": "offline-structured",
+      "cluster_keys": ["offline-structured"],
+      "tldr": "Translate performance MIDI directly to notation as a Transformer sequence-to-sequence task over quantised compound tokens.",
+      "query_answer": "Use an end-to-end Transformer with compound-token serialization to reduce alignment requirements while predicting detailed notation.",
+      "quotes": [{"text": "To serialize symbolic music data, we design a custom tokenization stage based on compound tokens that carefully quantizes continuous values.", "why": "Supports compound-token quantisation."}]
+    },
+    {
+      "title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "url": "https://www.zotero.org/users/22906702/items/B4YMS9T3",
+      "authors": "Lele Liu, Qiuqiang Kong, Veronica Morfi, Emmanouil Benetos",
+      "year": 2022,
+      "cluster_key": "offline-structured",
+      "primary_cluster_key": "offline-structured",
+      "cluster_keys": ["offline-structured"],
+      "tldr": "Use a CRNN to detect beat placement, quantise all note times, and infer signatures and hand parts.",
+      "query_answer": "Use learned beat-aware rhythm quantisation as the timing front end, then predict quantised times and score-level attributes.",
+      "quotes": [{"text": "Then, we expand the CRNN model to predict the quantised times for all beat and non-beat notes.", "why": "Supports note-time quantisation."}]
+    },
+    {
+      "title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "url": "https://arxiv.org/abs/2611.38049",
+      "authors": "Lynn Ye, Roger Dannenberg, Chris Donahue",
+      "year": 2026,
+      "cluster_key": "realtime-hybrid",
+      "primary_cluster_key": "realtime-hybrid",
+      "cluster_keys": ["realtime-hybrid"],
+      "tldr": "Distil an offline teacher into a causal per-note model and periodically refine its immediate predictions offline.",
+      "query_answer": "Use a strictly causal event-synchronous student for live conversion, trained by note-aligned distillation from an offline teacher and coupled to periodic offline refinement.",
+      "quotes": [{"text": "We further propose note-aligned knowledge distillation from an offline teacher, reducing the online model’s average transcription error from 13.49% to 12.65% under standard PM2S evaluation, approaching the teacher’s 11.39%.", "why": "Supports note-aligned distillation."}]
+    }
+  ],
+  "related_work_markdown": "Works [1–3] support a learned offline conversion path that maps expressive MIDI timing to structured notation, but they expose complementary mechanisms: explicit beat-aware quantisation [1, 3], Transformer sequence generation over compact compound tokens [2], and joint note/frame modeling with cross-attention and a shared temporal–pitch reference [1]. In contrast, [4] targets the deployment constraint omitted by the offline approaches: zero-lookahead note-by-note output learned from an offline teacher and periodically replaced or corrected by offline predictions.\n\nTaken together, these articles motivate a hybrid conversion method: use a dual note/frame Transformer as the offline teacher, represent output as quantised compound score tokens, and decode score timing and notation attributes autoregressively; distil this teacher into a causal event-synchronous student that emits an immediate score update after each note, then run periodic offline refinement through the same score representation. This synthesis uses the metric modeling shared by [1, 3], the concise end-to-end representation of [2], and the low-latency teacher–student operating mode of [4]; it is a proposed combination, not a configuration directly evaluated in any one article."
+}

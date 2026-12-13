@@ -1,0 +1,137 @@
+{
+  "run_id": "dc2b2974a02f7aa8_20261212T071845",
+  "query_hash": "dc2b2974a02f7aa8",
+  "question": "What methods are used to convert MIDI into musical notation?",
+  "created_at": "2026-12-12T07:18:45Z",
+  "completed_at": "2026-12-12T07:26:00Z",
+  "status": "completed",
+  "paper_count": 4,
+  "worker_count": 4,
+  "cluster_backend": "multi_agent",
+  "rw_critic_score": 90,
+  "warnings": [
+    "Missing glossary: /Users/jatana/Documents/tree/glossary.txt",
+    "Missing glossary: /Users/jatana/Documents/tree/ACResearch2/koi-structure/glossary.txt"
+  ],
+  "clusters": [
+    {
+      "key": "metrical-neural-transcription",
+      "label": "Metrically guided neural transcription",
+      "description": "Neural models explicitly recover beat or downbeat structure and use it to regularize expressive MIDI timing into score timing and attributes.",
+      "similarity_basis": "Both solutions couple note-level transcription to learned metric structure rather than relying only on a serialized event stream.",
+      "paper_titles": [
+        "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+        "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING"
+      ],
+      "papers": [
+        {
+          "reference_number": 1,
+          "title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+          "url": "https://arxiv.org/abs/2610.21467",
+          "authors": "Wei Zeng, Ye Wang",
+          "year": 2026,
+          "cluster_key": "metrical-neural-transcription",
+          "primary_cluster_key": "metrical-neural-transcription",
+          "cluster_keys": ["metrical-neural-transcription", "transformer-score-transduction"],
+          "membership_scores": {"metrical-neural-transcription": 0.94, "transformer-score-transduction": 0.72},
+          "tldr": "A dual-encoder Transformer fuses note events with beat/downbeat frames before autoregressively decoding score attributes.",
+          "query_answer": "It converts performance MIDI by jointly learning note-level transcription and frame-level metrical tracking, connecting the two streams with bidirectional cross-attention and predicting structured score attributes autoregressively.",
+          "quotes": [
+            {"text": "jointly learns note-level performance MIDI-to-score (PM2S) transcription and frame-level beat and downbeat tracking.", "why": "Shows that conversion is learned together with metric tracking."},
+            {"text": "Bidirectional cross-attention connects note and frame encoders", "why": "Identifies the mechanism that fuses the two representations."}
+          ]
+        },
+        {
+          "reference_number": 2,
+          "title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+          "url": "https://www.zotero.org/users/22906702/items/B4YMS9T3",
+          "authors": "Lele Liu, Qiuqiang Kong, Veronica Morfi, Emmanouil Benetos",
+          "year": 2022,
+          "cluster_key": "metrical-neural-transcription",
+          "primary_cluster_key": "metrical-neural-transcription",
+          "cluster_keys": ["metrical-neural-transcription"],
+          "membership_scores": {"metrical-neural-transcription": 0.97},
+          "tldr": "A CRNN performs neural beat tracking and quantizes note times while predicting key, meter, and hand parts.",
+          "query_answer": "It uses a CRNN to decide whether notes fall on beats, predict quantized times for beat and non-beat notes, and estimate key signatures, time signatures, and hand parts.",
+          "quotes": [
+            {"text": "we propose a MIDI-to-score quantisation method using a convolutional-recurrent neural network (CRNN) trained on MIDI note sequences to predict whether notes are on beats.", "why": "Identifies CRNN beat tracking as the core conversion method."},
+            {"text": "Then, we expand the CRNN model to predict the quantised times for all beat and non-beat notes.", "why": "Shows how note times are converted to score time."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "transformer-score-transduction",
+      "label": "Tokenized Transformer score transduction",
+      "description": "The complete mapping is formulated as sequence-to-sequence translation over a compact tokenized symbolic representation.",
+      "similarity_basis": "Score structure is generated autoregressively by a Transformer; DuET has a secondary affinity through its autoregressive Transformer decoder but uses a different primary metric representation.",
+      "paper_titles": ["End-to-end Piano Performance-MIDI to Score Conversion with Transformers"],
+      "papers": [
+        {
+          "reference_number": 3,
+          "title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+          "url": "https://arxiv.org/abs/2410.00210",
+          "authors": "Tim Beyer, Angela Dai",
+          "year": 2024,
+          "cluster_key": "transformer-score-transduction",
+          "primary_cluster_key": "transformer-score-transduction",
+          "cluster_keys": ["transformer-score-transduction"],
+          "membership_scores": {"transformer-score-transduction": 0.96},
+          "tldr": "A Transformer translates performance MIDI directly into tokenized score sequences using compound-token quantization.",
+          "query_answer": "It frames conversion as sequence-to-sequence translation rather than note-wise classification and uses compound tokens to quantize continuous values while preserving detailed notation.",
+          "quotes": [
+            {"text": "sequence-tosequence translation rather than note-wise classification", "why": "Identifies the task formulation."},
+            {"text": "custom tokenization stage based on compound tokens", "why": "Identifies the symbolic score representation."}
+          ]
+        }
+      ]
+    },
+    {
+      "key": "causal-hybrid-transcription",
+      "label": "Causal hybrid real-time transcription",
+      "description": "A note-synchronous online model produces immediate notation and is improved by an offline teacher and periodic offline revisions.",
+      "similarity_basis": "The defining mechanism is causality and teacher-student refinement rather than offline access to the full performance.",
+      "paper_titles": ["Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation"],
+      "papers": [
+        {
+          "reference_number": 4,
+          "title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+          "url": "https://arxiv.org/abs/2611.38049",
+          "authors": "Lynn Ye, Roger Dannenberg, Chris Donahue",
+          "year": 2026,
+          "cluster_key": "causal-hybrid-transcription",
+          "primary_cluster_key": "causal-hybrid-transcription",
+          "cluster_keys": ["causal-hybrid-transcription"],
+          "membership_scores": {"causal-hybrid-transcription": 0.99},
+          "tldr": "A zero-lookahead online model is trained from an offline teacher and periodically refined offline.",
+          "query_answer": "It performs strictly causal event-synchronous conversion after every MIDI note, uses note-aligned knowledge distillation from an offline teacher, and combines immediate predictions with offline refinement.",
+          "quotes": [
+            {"text": "updates the score after every note with zero lookahead", "why": "Establishes causal real-time conversion."},
+            {"text": "note-aligned knowledge distillation from an offline teacher", "why": "Identifies the teacher-student training method."},
+            {"text": "immediate online predictions with periodic offline refinement", "why": "Identifies the hybrid deployment method."}
+          ]
+        }
+      ]
+    }
+  ],
+  "paper_assignments": [
+    {"paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription", "primary_cluster_key": "metrical-neural-transcription", "cluster_keys": ["metrical-neural-transcription", "transformer-score-transduction"], "membership_scores": {"metrical-neural-transcription": 0.94, "transformer-score-transduction": 0.72}, "rationale": "Its primary mechanism is joint note/frame metrical modeling, with a secondary affinity to Transformer score decoding."},
+    {"paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING", "primary_cluster_key": "metrical-neural-transcription", "cluster_keys": ["metrical-neural-transcription"], "membership_scores": {"metrical-neural-transcription": 0.97}, "rationale": "Neural beat tracking directly anchors rhythm quantization."},
+    {"paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers", "primary_cluster_key": "transformer-score-transduction", "cluster_keys": ["transformer-score-transduction"], "membership_scores": {"transformer-score-transduction": 0.96}, "rationale": "Its defining mechanism is compound-token sequence-to-sequence translation."},
+    {"paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation", "primary_cluster_key": "causal-hybrid-transcription", "cluster_keys": ["causal-hybrid-transcription"], "membership_scores": {"causal-hybrid-transcription": 0.99}, "rationale": "Its defining mechanism is causal online inference with teacher-student and offline refinement."}
+  ],
+  "papers": [
+    {"reference_number": 1, "title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription", "url": "https://arxiv.org/abs/2610.21467", "authors": "Wei Zeng, Ye Wang", "year": 2026, "cluster_key": "metrical-neural-transcription", "primary_cluster_key": "metrical-neural-transcription", "cluster_keys": ["metrical-neural-transcription", "transformer-score-transduction"], "tldr": "A dual-encoder Transformer fuses note events with beat/downbeat frames before autoregressively decoding score attributes.", "query_answer": "It jointly learns note-level transcription and frame-level metrical tracking with cross-attention.", "quotes": [{"text": "Bidirectional cross-attention connects note and frame encoders", "why": "Identifies representation fusion."}]},
+    {"reference_number": 2, "title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING", "url": "https://www.zotero.org/users/22906702/items/B4YMS9T3", "authors": "Lele Liu, Qiuqiang Kong, Veronica Morfi, Emmanouil Benetos", "year": 2022, "cluster_key": "metrical-neural-transcription", "primary_cluster_key": "metrical-neural-transcription", "cluster_keys": ["metrical-neural-transcription"], "tldr": "A CRNN tracks beats and predicts quantized note times and score attributes.", "query_answer": "It converts expressive timing through CRNN-based beat tracking and quantization.", "quotes": [{"text": "Then, we expand the CRNN model to predict the quantised times for all beat and non-beat notes.", "why": "Identifies quantized-time prediction."}]},
+    {"reference_number": 3, "title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers", "url": "https://arxiv.org/abs/2410.00210", "authors": "Tim Beyer, Angela Dai", "year": 2024, "cluster_key": "transformer-score-transduction", "primary_cluster_key": "transformer-score-transduction", "cluster_keys": ["transformer-score-transduction"], "tldr": "A Transformer translates performance MIDI into compound-token score sequences.", "query_answer": "It uses sequence-to-sequence translation and compound-token quantization.", "quotes": [{"text": "custom tokenization stage based on compound tokens", "why": "Identifies score serialization."}]},
+    {"reference_number": 4, "title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation", "url": "https://arxiv.org/abs/2611.38049", "authors": "Lynn Ye, Roger Dannenberg, Chris Donahue", "year": 2026, "cluster_key": "causal-hybrid-transcription", "primary_cluster_key": "causal-hybrid-transcription", "cluster_keys": ["causal-hybrid-transcription"], "tldr": "A causal online model is distilled from an offline teacher and periodically refined.", "query_answer": "It updates the score after each note with zero lookahead and hybrid offline refinement.", "quotes": [{"text": "updates the score after every note with zero lookahead", "why": "Identifies causal online conversion."}]}
+  ],
+  "artifacts": {
+    "report": "report.md",
+    "related_work": "related_work.md",
+    "related_work_draft": "related_work.draft.md",
+    "findings": "findings.json",
+    "similarity": "similarity.json",
+    "rw_critique": "rw_critique.json"
+  }
+}

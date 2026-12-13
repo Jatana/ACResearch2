@@ -1,0 +1,25 @@
+{
+  "worker_id": "w03",
+  "findings": [
+    {
+      "paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "paper_url": "https://arxiv.org/abs/2610.21467",
+      "answer": "Use a dual-encoder Transformer that converts performance MIDI into a structured score by jointly encoding note events and frame-level beat/downbeat context. Connect the encoders with bidirectional cross-attention, alternate their representations in an autoregressive decoder, and use TimeRoPE/TPRoPE for shared timing and relative pitch information.",
+      "solution_summary": "Joint note-frame encoding with cross-attention, alternating autoregressive decoding, and time-pitch rotary positional encoding.",
+      "quotes": [
+        {
+          "text": "We introduce DuET, aDual-EncoderTransformer that jointly learns note-level performance MIDI-to-score (PM2S) transcription and frame-level beat and downbeat tracking.",
+          "why": "Supports joint note-level transcription and frame-level metric tracking."
+        },
+        {
+          "text": "Bidirectional cross-attention connects note and frame encoders, while an autoregressive decoder alternates between their representations to predict structured score attributes.",
+          "why": "Supports the encoder interaction and alternating decoding mechanism."
+        },
+        {
+          "text": "We further introduce TimeRoPE and Time–Pitch Rotary Positional Encoding (TPRoPE) to establish a shared performance-time reference and explicitly encode relative temporal and pitch relationships.",
+          "why": "Supports a shared time reference and relative time-pitch encoding."
+        }
+      ]
+    }
+  ]
+}

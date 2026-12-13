@@ -1,0 +1,25 @@
+{
+  "worker_id": "w01",
+  "findings": [
+    {
+      "paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "paper_url": "https://www.zotero.org/users/22906702/items/B4YMS9T3",
+      "answer": "Propose a performance-MIDI-to-score pipeline using a CRNN trained on MIDI note sequences: first predict whether notes occur on beats, then predict quantised times for both beat and non-beat notes. Extend the model to predict key signatures, time signatures, and the hand part of every note.",
+      "solution_summary": "CRNN-based rhythm quantisation with joint prediction of score timing, signatures, and hand parts.",
+      "quotes": [
+        {
+          "text": "In this paper, we propose a MIDI-to-score quantisation method using a convolutional-recurrent neural network (CRNN) trained on MIDI note sequences to predict whether notes are on beats.",
+          "why": "Supports using a CRNN trained on MIDI note sequences for beat-aware MIDI-to-score quantisation."
+        },
+        {
+          "text": "Then, we expand the CRNN model to predict the quantised times for all beat and non-beat notes.",
+          "why": "Supports predicting quantised times for both beat and non-beat notes."
+        },
+        {
+          "text": "Furthermore, we enable the model to predict the key signatures, time signatures, and hand parts of all notes.",
+          "why": "Supports extending the method to infer signatures and hand assignments."
+        }
+      ]
+    }
+  ]
+}

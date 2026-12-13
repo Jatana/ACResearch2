@@ -1,0 +1,8 @@
+{
+  "worker_id": "w01",
+  "judgments": [
+    {"their_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers", "my_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation", "similar": true, "confidence": 0.82, "rationale": "Both strategies rely on aligned performance-MIDI/score pairs and remove problematic alignments before use; the former also uses a large unpaired MusicXML corpus."},
+    {"their_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription", "my_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation", "similar": true, "confidence": 0.90, "rationale": "Both use paired piano performances and scores and design splits to prevent the same musical work or score from leaking across partitions."},
+    {"their_paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING", "my_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation", "similar": true, "confidence": 0.86, "rationale": "Both construct annotated performance/score data and explicitly prevent repertoire overlap between splits."}
+  ]
+}

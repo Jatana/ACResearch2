@@ -1,0 +1,8 @@
+{
+  "worker_id": "w03",
+  "judgments": [
+    {"their_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation", "my_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription", "similar": true, "confidence": 0.96, "rationale": "Both use PianoCoRe-family paired performances and scores, rely on alignment, and keep the same score or work out of multiple splits."},
+    {"their_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers", "my_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription", "similar": true, "confidence": 0.83, "rationale": "Both use ASAP/(n)ASAP as paired performance–score data for training and evaluation, though their supplementary data differ."},
+    {"their_paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING", "my_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription", "similar": true, "confidence": 0.78, "rationale": "Both use ASAP and prevent overlap between splits at the piece or work level, while the remaining datasets differ."}
+  ]
+}

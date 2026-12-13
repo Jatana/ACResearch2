@@ -1,0 +1,21 @@
+{
+  "worker_id": "w01",
+  "findings": [
+    {
+      "paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "paper_url": "https://arxiv.org/abs/2611.38049",
+      "answer": "The study used PianoCoRe, which provides note-level alignments between score and performance MIDI. The resulting train, validation, and test splits contained 1,206 / 77 / 80 scores and 83,850 / 8,272 / 13,064 performances, respectively.",
+      "solution_summary": "The authors heuristically aligned MusicXML notes to score MIDI, removed poorly aligned pieces and certain test pieces, and ensured that no score appeared in multiple splits.",
+      "quotes": [
+        {
+          "text": "We train on PianoCoRe [PianoCoRe: combined and refined piano midi dataset (2026)], which provides note-level alignments between score and performance MIDI.",
+          "why": "Identifies the dataset and the aligned data it supplies."
+        },
+        {
+          "text": "The resulting train, validation, and test splits contain 1,206 / 77 / 80 scores and 83,850 / 8,272 / 13,064 performances, respectively.",
+          "why": "Provides the exact sizes of all dataset splits."
+        }
+      ]
+    }
+  ]
+}

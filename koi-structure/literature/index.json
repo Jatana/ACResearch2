@@ -1,0 +1,35 @@
+[
+  {
+    "run_id": "dc2b2974a02f7aa8_20261212T071845",
+    "query_hash": "dc2b2974a02f7aa8",
+    "question": "What methods are used to convert MIDI into musical notation?",
+    "created_at": "2026-12-12T07:18:45Z",
+    "count": 4,
+    "status": "staged",
+    "cluster_backend": "cursor_chat",
+    "path": "literature/dc2b2974a02f7aa8_20261212T071845",
+    "report_markdown": "literature/dc2b2974a02f7aa8_20261212T071845/report.md"
+  },
+  {
+    "run_id": "b2d7492c2092d6ad_20261212T073421",
+    "query_hash": "b2d7492c2092d6ad",
+    "question": "What datasets were used in the studies?",
+    "created_at": "2026-12-12T07:34:21Z",
+    "count": 4,
+    "status": "staged",
+    "cluster_backend": "cursor_chat",
+    "path": "literature/b2d7492c2092d6ad_20261212T073421",
+    "report_markdown": "literature/b2d7492c2092d6ad_20261212T073421/report.md"
+  },
+  {
+    "run_id": "18a705963f87250b_20261212T080127",
+    "query_hash": "18a705963f87250b",
+    "question": "What conversion method can you propose based on these articles?",
+    "created_at": "2026-12-12T08:01:27Z",
+    "count": 4,
+    "status": "staged",
+    "cluster_backend": "cursor_chat",
+    "path": "literature/18a705963f87250b_20261212T080127",
+    "report_markdown": "literature/18a705963f87250b_20261212T080127/report.md"
+  }
+]

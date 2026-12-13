@@ -1,0 +1,17 @@
+{
+  "worker_id": "w01",
+  "findings": [
+    {
+      "paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "paper_url": "https://arxiv.org/abs/2410.00210",
+      "answer": "The paper converts piano performance MIDI into detailed musical scores with a Transformer, formulating conversion as sequence-to-sequence translation instead of note-wise classification. It serializes symbolic data with custom compound tokens that quantize continuous values.",
+      "solution_summary": "Transformer sequence-to-sequence conversion with compound-token quantization.",
+      "quotes": [
+        {"text": "modern transformer-based architecture", "why": "Identifies the model architecture used for conversion."},
+        {"text": "sequence-tosequence translation rather than note-wise classification", "why": "Identifies how the conversion task is formulated."},
+        {"text": "custom tokenization stage based on compound tokens", "why": "Identifies the symbolic-music serialization method."},
+        {"text": "quantizes continuous values", "why": "Explains how continuous performance attributes are encoded."}
+      ]
+    }
+  ]
+}

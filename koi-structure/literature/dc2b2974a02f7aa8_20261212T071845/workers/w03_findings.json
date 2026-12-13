@@ -1,0 +1,16 @@
+{
+  "worker_id": "w03",
+  "findings": [
+    {
+      "paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "paper_url": "https://arxiv.org/abs/2611.38049",
+      "answer": "The paper formulates strictly causal, event-synchronous transcription that updates the score after each MIDI note with no lookahead. A note-aligned offline teacher distills knowledge into the online model, while a hybrid system periodically applies offline refinement.",
+      "solution_summary": "Causal online transcription with note-aligned knowledge distillation and periodic offline refinement.",
+      "quotes": [
+        {"text": "updates the score after every note with zero lookahead", "why": "Supports causal note-by-note score updates."},
+        {"text": "note-aligned knowledge distillation from an offline teacher", "why": "Supports the teacher-student training method."},
+        {"text": "immediate online predictions with periodic offline refinement", "why": "Supports the hybrid online/offline design."}
+      ]
+    }
+  ]
+}

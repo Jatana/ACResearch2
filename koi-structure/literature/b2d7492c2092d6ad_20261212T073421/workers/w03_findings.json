@@ -1,0 +1,25 @@
+{
+  "worker_id": "w03",
+  "findings": [
+    {
+      "paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "paper_url": "https://arxiv.org/abs/2610.21467",
+      "answer": "The study used (n)ASAP and the curated Gangqinpu dataset for training and evaluation, supplemented by PERiScoPe for training. (n)ASAP focuses on Western classical repertoire, while Gangqinpu contains 18,787 performance–score pairs across popular, classical, and other styles.",
+      "solution_summary": "The approach trains on expressive piano performance–score pairs and uses piece-level splits with cross-dataset work groups to prevent overlap.",
+      "quotes": [
+        {
+          "text": "We use (n)ASAP [Automatic note-level score-to-performance alignments in the ASAP dataset (2023)], the note-aligned extension of ASAP [ASAP: a dataset of aligned scores and performances for piano transcription (2020)], and our curated Gangqinpu dataset for training and evaluation, with additional training data from PERiScoPe [SyMuPe: affective and controllable symbolic music performance (2025)].",
+          "why": "Identifies all datasets and their training or evaluation roles."
+        },
+        {
+          "text": "(n)ASAP provides expressive piano performances paired with symbolic scores, note alignments, and beat annotations, focusing on Western classical repertoire. Gangqinpu contains 18,787 performance–score pairs, spanning popular, classical, and other musical styles, with performance MIDI transcribed from audio using Transkun v2.",
+          "why": "Establishes the contents, repertoire focus, size, and stylistic coverage of the principal datasets."
+        },
+        {
+          "text": "We additionally use PERiScoPe data imported through PianoCoRe [PianoCoRe: combined and refined piano MIDI dataset (2026)]; its web-collected performances were also transcribed using Transkun v2, reducing differences attributable to the choice of transcription system.",
+          "why": "Explains how PERiScoPe was imported and processed."
+        }
+      ]
+    }
+  ]
+}

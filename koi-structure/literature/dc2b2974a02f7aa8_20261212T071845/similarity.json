@@ -1,0 +1,52 @@
+{
+  "edges": [
+    {
+      "a": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "b": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "similar_votes": 2,
+      "dissimilar_votes": 0,
+      "mean_confidence": 0.885,
+      "rationales": ["Both use Transformer-based autoregressive structured score prediction.", "DuET adds dual note/frame encoders and explicit metrical context."]
+    },
+    {
+      "a": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "b": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "similar_votes": 2,
+      "dissimilar_votes": 0,
+      "mean_confidence": 0.9,
+      "rationales": ["Both integrate learned beat or metrical tracking with note-level transcription.", "They differ in CRNN versus dual-encoder Transformer architecture."]
+    },
+    {
+      "a": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "b": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "similar_votes": 0,
+      "dissimilar_votes": 2,
+      "mean_confidence": 0.95,
+      "rationales": ["Sequence-to-sequence compound-token translation differs from explicit CRNN beat tracking and quantization."]
+    },
+    {
+      "a": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "b": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "similar_votes": 0,
+      "dissimilar_votes": 2,
+      "mean_confidence": 0.975,
+      "rationales": ["Offline tokenized translation differs from causal teacher-student online transcription."]
+    },
+    {
+      "a": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "b": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "similar_votes": 0,
+      "dissimilar_votes": 2,
+      "mean_confidence": 0.97,
+      "rationales": ["CRNN beat tracking differs from causal distillation and periodic refinement."]
+    },
+    {
+      "a": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "b": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "similar_votes": 0,
+      "dissimilar_votes": 2,
+      "mean_confidence": 0.96,
+      "rationales": ["Dual note/frame metrical modeling differs from causal teacher-student hybrid inference."]
+    }
+  ]
+}

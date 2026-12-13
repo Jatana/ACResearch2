@@ -1,0 +1,26 @@
+{
+  "worker_id": "w02",
+  "judgments": [
+    {
+      "their_paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "my_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "similar": false,
+      "confidence": 0.94,
+      "rationale": "CRNN note-wise beat detection differs from end-to-end Transformer sequence translation over compound tokens."
+    },
+    {
+      "their_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "my_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "similar": true,
+      "confidence": 0.87,
+      "rationale": "Both use Transformer representations for structured autoregressive performance-to-score conversion rather than independent note-wise classification."
+    },
+    {
+      "their_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "my_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "similar": false,
+      "confidence": 0.97,
+      "rationale": "The causal online/distilled/refined mechanism differs from offline end-to-end compound-token conversion."
+    }
+  ]
+}

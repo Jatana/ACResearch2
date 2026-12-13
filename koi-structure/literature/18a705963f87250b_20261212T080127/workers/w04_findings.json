@@ -1,0 +1,25 @@
+{
+  "worker_id": "w04",
+  "findings": [
+    {
+      "paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "paper_url": "https://arxiv.org/abs/2611.38049",
+      "answer": "Use a hybrid performance-MIDI-to-score converter in which a strictly causal event-synchronous online model updates the score after every note without lookahead and periodic offline processing refines the result. Train the online model with note-aligned knowledge distillation from the offline teacher.",
+      "solution_summary": "Causal note-by-note conversion with knowledge distillation and periodic offline refinement.",
+      "quotes": [
+        {
+          "text": "We formulate strictly causal, event-synchronous PM2S and introduce an online model that updates the score after every note with zero lookahead and 1.75 ms average latency on consumer hardware.",
+          "why": "Supports causal event-synchronous conversion with no lookahead."
+        },
+        {
+          "text": "We further propose note-aligned knowledge distillation from an offline teacher, reducing the online model’s average transcription error from 13.49% to 12.65% under standard PM2S evaluation, approaching the teacher’s 11.39%.",
+          "why": "Supports note-aligned distillation and reports its error reduction."
+        },
+        {
+          "text": "Their shared score representation enables a hybrid system that combines immediate online predictions with periodic offline refinement, achieving the best of both worlds1.",
+          "why": "Supports the hybrid online/offline arrangement."
+        }
+      ]
+    }
+  ]
+}

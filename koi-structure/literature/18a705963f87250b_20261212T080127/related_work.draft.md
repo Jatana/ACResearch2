@@ -1,0 +1,8 @@
+Works [1–3] support a learned offline conversion path that maps expressive MIDI timing to structured notation, but they expose complementary mechanisms: explicit beat-aware quantisation [1, 3], Transformer sequence generation over compact compound tokens [2], and joint note/frame modeling with cross-attention and a shared temporal–pitch reference [1]. In contrast, [4] targets the deployment constraint omitted by the offline approaches: zero-lookahead note-by-note output learned from an offline teacher and periodically replaced or corrected by offline predictions.
+
+Taken together, these articles motivate a hybrid conversion method: use a dual note/frame Transformer as the offline teacher, represent output as quantised compound score tokens, and decode score timing and notation attributes autoregressively; distil this teacher into a causal event-synchronous student that emits an immediate score update after each note, then run periodic offline refinement through the same score representation. This synthesis uses the metric modeling shared by [1, 3], the concise end-to-end representation of [2], and the low-latency teacher–student operating mode of [4]; it is a proposed combination, not a configuration directly evaluated in any one article.
+
+[1] DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription — https://arxiv.org/abs/2610.21467  
+[2] End-to-end Piano Performance-MIDI to Score Conversion with Transformers — https://arxiv.org/abs/2410.00210  
+[3] PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING — https://www.zotero.org/users/22906702/items/B4YMS9T3  
+[4] Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation — https://arxiv.org/abs/2611.38049

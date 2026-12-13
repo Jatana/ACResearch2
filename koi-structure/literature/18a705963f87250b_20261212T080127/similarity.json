@@ -1,0 +1,61 @@
+{
+  "edges": [
+    {
+      "a": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "b": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "similar_votes": 0,
+      "dissimilar_votes": 2,
+      "mean_confidence": 0.91,
+      "rationales": [
+        "End-to-end compound-token sequence translation differs from CRNN beat detection and quantised-time prediction.",
+        "Timing quantisation alone is not a meaningful shared conversion mechanism."
+      ]
+    },
+    {
+      "a": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "b": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "similar_votes": 2,
+      "dissimilar_votes": 0,
+      "mean_confidence": 0.925,
+      "rationales": [
+        "Both make learned beat tracking a structural part of performance-MIDI-to-score conversion.",
+        "Both use explicitly predicted metric structure to turn expressive timing into quantised notation."
+      ]
+    },
+    {
+      "a": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "b": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "similar_votes": 2,
+      "dissimilar_votes": 0,
+      "mean_confidence": 0.805,
+      "rationales": [
+        "Both use Transformer representations for structured autoregressive conversion.",
+        "DuET adds note/frame encoders to a shared Transformer sequence-conversion mechanism."
+      ]
+    },
+    {
+      "a": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "b": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "similar_votes": 0,
+      "dissimilar_votes": 2,
+      "mean_confidence": 0.965,
+      "rationales": ["Beat-based rhythm quantisation differs from causal distilled online inference and refinement."]
+    },
+    {
+      "a": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "b": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "similar_votes": 0,
+      "dissimilar_votes": 2,
+      "mean_confidence": 0.955,
+      "rationales": ["Offline sequence translation differs from zero-lookahead inference and hybrid refinement."]
+    },
+    {
+      "a": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "b": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "similar_votes": 0,
+      "dissimilar_votes": 2,
+      "mean_confidence": 0.96,
+      "rationales": ["Joint note-frame encoding differs from the causal teacher-student and periodic-refinement mechanism."]
+    }
+  ]
+}

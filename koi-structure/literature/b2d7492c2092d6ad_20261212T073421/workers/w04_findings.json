@@ -1,0 +1,25 @@
+{
+  "worker_id": "w04",
+  "findings": [
+    {
+      "paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "paper_url": "https://www.zotero.org/users/22906702/items/B4YMS9T3",
+      "answer": "The study used classical piano pieces from the MAPS dataset with A-MAPS metrical annotations, the Classical Piano-Midi (CPM) database, and the ASAP dataset. ACPAS piece labels were used to prevent overlap among splits, and MAPS’s real-recording EN-STDKcl subset served as the test set.",
+      "solution_summary": "The researchers assembled classical-piano performance data, extracted annotations from MIDI scores or ASAP TSV files, and created non-overlapping splits using ACPAS piece labels.",
+      "quotes": [
+        {
+          "text": "To better demonstrate the ability of our proposed method on quantifying expressive performance, we use a collection of classical piano music pieces from 1) The MAPS dataset [22] and corresponding metrical annotations from the A-MAPS dataset [27]; 2) The Classical Piano-Midi (CPM) database [28]; and 3) The ASAP dataset [23].",
+          "why": "Identifies the principal performance and annotation datasets used."
+        },
+        {
+          "text": "In order to avoid piece overlaps between train, validation and test splits, we use the distinct music piece labels for all piano performances given in the ACPAS dataset [29]. We use a real recording subset in MAPS (the EN-STDKcl subset) as the test set as in [5, 20].",
+          "why": "Shows how ACPAS labels and the MAPS EN-STDKcl test subset were used."
+        },
+        {
+          "text": "The A-MAPS dataset and the CPM database provide fully annotated MIDI scores with tempo and metrical information. Thus, we extract the annotations we need from the MIDI scores directly.",
+          "why": "Explains the annotation source and extraction approach for A-MAPS and CPM."
+        }
+      ]
+    }
+  ]
+}

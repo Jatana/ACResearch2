@@ -1,0 +1,8 @@
+{
+  "worker_id": "w01",
+  "judgments": [
+    {"their_paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING", "my_paper_title": null, "similar": false, "confidence": 0.97, "rationale": "CRNN beat tracking and explicit rhythm quantization differ from Transformer sequence-to-sequence translation with compound tokens."},
+    {"their_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation", "my_paper_title": null, "similar": false, "confidence": 0.98, "rationale": "Causal event-synchronous inference with distillation and offline refinement differs from offline compound-token sequence translation."},
+    {"their_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription", "my_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers", "similar": true, "confidence": 0.91, "rationale": "Both use Transformer-based sequence modeling and autoregressive structured score prediction; DuET adds dual encoders and metrical tracking."}
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "worker_id": "w02",
+  "judgments": [
+    {"their_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation", "my_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers", "similar": true, "confidence": 0.82, "rationale": "Both use filtered, explicitly aligned performance–score data and partition it so the same score does not leak across splits."},
+    {"their_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription", "my_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers", "similar": true, "confidence": 0.96, "rationale": "The strategies directly overlap through ASAP/(n)ASAP and both train on performance–score material while controlling repertoire overlap."},
+    {"their_paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING", "my_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers", "similar": true, "confidence": 0.78, "rationale": "Both use ASAP and score-derived metrical or alignment annotations for classical-piano performance data, with controls against overlap."}
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "worker_id": "w04",
+  "judgments": [
+    {
+      "their_paper_title": "PERFORMANCE MIDI-TO-SCORE CONVERSION BY NEURAL BEAT TRACKING",
+      "my_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "similar": false,
+      "confidence": 0.96,
+      "rationale": "Beat detection and rhythm quantisation differ from causal inference with offline-to-online distillation and periodic refinement."
+    },
+    {
+      "their_paper_title": "End-to-end Piano Performance-MIDI to Score Conversion with Transformers",
+      "my_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "similar": false,
+      "confidence": 0.94,
+      "rationale": "Offline compound-token sequence translation differs from zero-lookahead online transcription and hybrid refinement."
+    },
+    {
+      "their_paper_title": "DuET: Note-Frame Dual Encoding for Piano Performance-to-Score Transcription",
+      "my_paper_title": "Real-Time Hybrid Performance-MIDI-to-Score Transcription with Offline-to-Online Knowledge Distillation",
+      "similar": false,
+      "confidence": 0.95,
+      "rationale": "Joint note-frame cross-attention differs from a causal online student distilled from an offline teacher."
+    }
+  ]
+}
